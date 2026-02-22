@@ -8,7 +8,7 @@
   <!-- Inter font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
     :root{
@@ -37,7 +37,6 @@
       color:var(--text);
       background: var(--bg);
     }
-
     .hidden{display:none !important}
 
     .app{
@@ -82,7 +81,7 @@
       display:block;
     }
 
-    .brand h1{font-size:14px; margin:0; font-weight:700; letter-spacing:.2px}
+    .brand h1{font-size:14px; margin:0; font-weight:800; letter-spacing:.2px}
     .brand p{margin:2px 0 0; font-size:12px; color:var(--muted)}
 
     .menu{
@@ -138,7 +137,7 @@
       background: linear-gradient(135deg, #94a3b8, #e2e8f0);
       border:1px solid var(--line);
     }
-    .who .name{font-weight:700; font-size:13px}
+    .who .name{font-weight:800; font-size:13px}
     .who .role{font-size:12px; color:var(--muted); margin-top:2px}
     .logout{
       width:100%;
@@ -148,7 +147,7 @@
       background:#fff;
       padding:10px 12px;
       cursor:pointer;
-      font-weight:600;
+      font-weight:700;
     }
     .logout:hover{background:var(--soft)}
 
@@ -170,7 +169,7 @@
       padding:10px 12px;
       border-radius:12px;
       cursor:pointer;
-      font-weight:600;
+      font-weight:700;
       font-size:13px;
     }
     .btn.primary{
@@ -250,7 +249,7 @@
     .table th{
       background: var(--soft2);
       color:#334155;
-      font-weight:700;
+      font-weight:800;
       font-size:12px;
     }
     .table tr:last-child td{border-bottom:none}
@@ -273,7 +272,6 @@
     .tag.info .dot{background:var(--brand)}
 
     .inline{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
-    .right{display:flex; gap:8px; align-items:center}
     .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
 
     .toast{
@@ -297,7 +295,7 @@
     /* Login */
     .login-wrap{min-height:100vh; display:grid; place-items:center; padding:24px; background:#fff;}
     .login{
-      width:min(520px, 100%);
+      width:min(560px, 100%);
       border:1px solid var(--line);
       background:#fff;
       border-radius: 18px;
@@ -312,8 +310,8 @@
     .login .top h2{margin:0; font-size:16px}
     .login .top p{margin:6px 0 0; color:var(--muted); font-size:13px}
     .login .body{padding:18px}
-    .login .actions{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap}
     .role-grid{display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:12px;}
+    @media(max-width:520px){ .role-grid{grid-template-columns:1fr;} }
     .role-card{
       border:1px solid var(--line);
       border-radius:14px;
@@ -322,27 +320,22 @@
       cursor:pointer;
     }
     .role-card:hover{background:#fff}
-    .role-card .r{font-weight:800; font-size:13px}
+    .role-card .r{font-weight:900; font-size:13px}
     .role-card .d{font-size:12px; color:var(--muted); margin-top:4px; line-height:1.35}
 
-    /* Scan actions */
-    .scan-grid{
+    .kpi{
       display:grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap:10px;
     }
-    @media(max-width: 500px){ .scan-grid{grid-template-columns:1fr;} }
-    .scan-action{
+    @media(max-width:900px){ .kpi{grid-template-columns:1fr;} }
+    .kpi .box{
       border:1px solid var(--line);
-      background:#fff;
+      background: var(--soft);
       border-radius:14px;
       padding:12px;
-      cursor:pointer;
-      text-align:left;
     }
-    .scan-action:hover{background:var(--soft)}
-    .scan-action .t{font-weight:800; font-size:13px}
-    .scan-action .s{margin-top:4px; color:var(--muted); font-size:12px; line-height:1.35}
+    .kpi .box .v{font-weight:900; font-size:22px; margin-top:6px}
   </style>
 </head>
 <body>
@@ -357,7 +350,7 @@
             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlLqxdkVozbMdN56DMqAXK2Gdt6xTwNBzCjA&s"
             alt="NDCS"
             referrerpolicy="no-referrer"
-            onerror="this.style.display='none'; this.parentElement.style.background='#fff';"
+            onerror="this.style.display='none';"
           />
         </div>
         <div>
@@ -366,27 +359,10 @@
         </div>
       </div>
     </div>
+
     <div class="body">
-      <div class="row">
-        <div>
-          <label class="small muted">Username</label>
-          <input id="loginUser" class="input" style="width:100%" placeholder="e.g. nurse01" />
-        </div>
-        <div>
-          <label class="small muted">Password</label>
-          <input id="loginPass" type="password" class="input" style="width:100%" placeholder="••••••••" />
-        </div>
-      </div>
-
-      <div class="actions">
-        <button class="btn primary" id="btnLogin">Login</button>
-        <button class="btn" id="btnSelectRole">Select Role</button>
-      </div>
-
-      <div id="rolePicker" class="hidden">
-        <div class="divider"></div>
-        <div class="role-grid" id="rolePick"></div>
-      </div>
+      <div class="muted small">Select a role to enter the system.</div>
+      <div class="role-grid" id="rolePick"></div>
     </div>
   </div>
 </div>
@@ -405,7 +381,7 @@
       </div>
       <div>
         <h1>NDCS LMS</h1>
-        <p>Laboratory Order Tracking</p>
+        <p>Dental Laboratory Management</p>
       </div>
     </div>
 
@@ -439,14 +415,11 @@
     <section id="pageCreateOrder" class="grid two hidden"></section>
     <section id="pageOrderDetails" class="grid two hidden"></section>
 
-    <!-- Split Scan Pages -->
-    <section id="pageScanHA" class="grid two hidden"></section>
-    <section id="pageScanTech" class="grid two hidden"></section>
-    <section id="pageScanDispatch" class="grid two hidden"></section>
+    <section id="pageScan" class="grid two hidden"></section>
 
-    <section id="pageDispatch" class="grid two hidden"></section>
-    <section id="pageCoordinator" class="grid two hidden"></section>
-    <section id="pageSupervisor" class="grid two hidden"></section>
+    <section id="pageTechQueue" class="grid two hidden"></section>
+    <section id="pageLabLead" class="grid two hidden"></section>
+    <section id="pageVerifier" class="grid two hidden"></section>
     <section id="pageAdmin" class="grid two hidden"></section>
   </main>
 </div>
@@ -455,103 +428,106 @@
 
 <script>
   /********************
-   * Roles & Status
+   * Roles (match POC tiers)
    ********************/
   const ROLES = {
-    NURSE: "Nurse",
-    HA: "Health Attendant",
-    TECH: "Dental Technician",
-    LAB: "Lab Staff",
-    DISPATCH: "Dispatch Staff",
-    COORD: "Clinical Coordinator",
-    SUP: "Supervisor",
-    ADMIN: "Administrator",
+    CLINICIAN: "Clinician",
+    DSA: "DSA",
+    TECH: "Lab Technician",
+    LEAD: "Lab Lead",
+    VERIFIER: "Verifier",
+    ADMIN: "System Admin",
   };
-
-  const STATUS = {
-    ORDER_CREATED: "ORDER_CREATED",
-    BARCODE_PRINTED: "BARCODE_PRINTED",
-    PICKED_UP_FROM_DECOM_L11: "PICKED_UP_FROM_DECOM_L11",
-    RECEIVED_AT_LAB_1: "RECEIVED_AT_LAB_1",
-    IN_PROCESS: "IN_PROCESS",
-    DISPATCHED_TO_EXTERNAL_LAB: "DISPATCHED_TO_EXTERNAL_LAB",
-    RETURNED_TO_CENTRE: "RETURNED_TO_CENTRE",
-    COMPLETED_SENT_TO_CLINIC: "COMPLETED_SENT_TO_CLINIC",
-    PICKED_UP_FROM_LAB_1: "PICKED_UP_FROM_LAB_1",
-    DELIVERED_TO_CLINIC_COORDINATOR: "DELIVERED_TO_CLINIC_COORDINATOR",
-    FINAL_LOCATION_ASSIGNED: "FINAL_LOCATION_ASSIGNED",
-  };
-
-  // Role-specific scan actions (split screens)
-  const HA_SCAN_ACTIONS = [
-    { key:"DECOM_PICKUP", title:"Decom Pickup (L11)", status: STATUS.PICKED_UP_FROM_DECOM_L11, hint:"Scan when picking up from Decontamination L11." },
-    { key:"LAB_PICKUP", title:"Lab Pickup (Trolley)", status: STATUS.PICKED_UP_FROM_LAB_1, hint:"Scan when picking up from Lab trolley area." },
-    { key:"CLINIC_DROPOFF", title:"Clinic Drop-off (Coordinator)", status: STATUS.DELIVERED_TO_CLINIC_COORDINATOR, hint:"Scan at clinic coordinator table." },
-  ];
-  const TECH_SCAN_ACTIONS = [
-    { key:"LAB_RECEIVE", title:"Lab Receiving Acknowledgement (L15)", status: STATUS.RECEIVED_AT_LAB_1, hint:"Scan acknowledges receipt at Lab Receiving." },
-  ];
-  const DISPATCH_SCAN_ACTIONS = [
-    { key:"EXT_DISPATCH", title:"External Dispatch", status: STATUS.DISPATCHED_TO_EXTERNAL_LAB, hint:"Scan when routing to external lab (bulk supported)." },
-    { key:"EXT_RETURN", title:"External Return", status: STATUS.RETURNED_TO_CENTRE, hint:"Scan when items returned to centre (bulk supported)." },
-  ];
 
   /********************
-   * Permissions (simplified)
+   * Status (POC-friendly)
+   ********************/
+  const STATUS = {
+    CREATED: "CREATED",
+    BARCODE_PRINTED: "BARCODE_PRINTED",      // Tier 2 (optional)
+    SUBMITTED_TO_LAB: "SUBMITTED_TO_LAB",
+    RECEIVED_AT_LAB: "RECEIVED_AT_LAB",
+    IN_PROCESS: "IN_PROCESS",
+    COMPLETED: "COMPLETED",
+    SENT_TO_CLINIC: "SENT_TO_CLINIC",
+    DELIVERED: "DELIVERED",
+    INVOICE_UPLOADED: "INVOICE_UPLOADED",    // Tier 2
+    INVOICE_VERIFIED: "INVOICE_VERIFIED",    // Tier 2
+    INVOICE_FLAGGED: "INVOICE_FLAGGED",      // Tier 2
+  };
+
+  /********************
+   * Permissions (simple RBAC)
    ********************/
   const CAN = {
-    createOrder: (role) => role === ROLES.NURSE,
-    scan: (role) => [ROLES.HA, ROLES.TECH, ROLES.DISPATCH].includes(role),
-    updateInProcess: (role) => [ROLES.TECH, ROLES.LAB].includes(role),
-    dispatchExternal: (role) => role === ROLES.DISPATCH,
-    returnExternal: (role) => role === ROLES.DISPATCH,
-    markCompletedSentToClinic: (role) => role === ROLES.DISPATCH,
-    assignFinalLocation: (role) => role === ROLES.COORD,
-    adminOverride: (role) => role === ROLES.ADMIN,
+    createOrder: (role) => [ROLES.CLINICIAN, ROLES.DSA].includes(role),
+    printBarcode: (role) => [ROLES.DSA].includes(role),
+    scanSearch: (role) => [ROLES.DSA, ROLES.TECH, ROLES.LEAD, ROLES.ADMIN].includes(role), // Tier 2-ish
+    techQueue: (role) => [ROLES.TECH, ROLES.LEAD].includes(role),
+    leadAllocation: (role) => [ROLES.LEAD].includes(role),
+    verifier: (role) => [ROLES.VERIFIER].includes(role),
+    admin: (role) => [ROLES.ADMIN].includes(role),
+
+    setReceivedAtLab: (role) => [ROLES.TECH, ROLES.LEAD].includes(role),
+    setInProcess: (role) => [ROLES.TECH, ROLES.LEAD].includes(role),
+    setCompleted: (role) => [ROLES.TECH, ROLES.LEAD].includes(role),
+    setSentToClinic: (role) => [ROLES.LEAD].includes(role),   // lead finalizes dispatch to clinic
+    setDelivered: (role) => [ROLES.DSA, ROLES.CLINICIAN].includes(role), // clinic acknowledges receipt (optional)
+    overrideStatus: (role) => [ROLES.LEAD, ROLES.ADMIN].includes(role),
+
+    uploadInvoice: (role) => [ROLES.VERIFIER].includes(role),
+    verifyInvoice: (role) => [ROLES.VERIFIER].includes(role),
   };
 
   /********************
    * Users (placeholder)
    ********************/
   const users = [
-    { name: "Nurse 01", role: ROLES.NURSE },
-    { name: "HA 01", role: ROLES.HA },
+    { name: "Clinician 01", role: ROLES.CLINICIAN },
+    { name: "DSA 01", role: ROLES.DSA },
     { name: "Tech 01", role: ROLES.TECH },
-    { name: "LabStaff 01", role: ROLES.LAB },
-    { name: "Dispatch 01", role: ROLES.DISPATCH },
-    { name: "Coordinator 01", role: ROLES.COORD },
-    { name: "Supervisor 01", role: ROLES.SUP },
+    { name: "Lab Lead 01", role: ROLES.LEAD },
+    { name: "Verifier 01", role: ROLES.VERIFIER },
     { name: "Admin 01", role: ROLES.ADMIN },
   ];
 
   /********************
-   * Orders (placeholder)
+   * In-memory Data Model (simple)
    ********************/
-  function mkOrder(orderId, patientUID, orderType, createdBy, status, externalRoute){
-    const barcode = `BC-${orderId}`;
-    const now = new Date().toISOString();
+  function nowISO(){ return new Date().toISOString(); }
+  function mkOrder(orderId, patientUID, orderType, createdBy, createdByRole){
+    const createdAt = nowISO();
     return {
       orderId,
+      barcode: `BC-${orderId}`,
       patientUID,
       orderType,
-      barcode,
       createdBy,
-      assignedTo: externalRoute ? "Dispatch Staff" : "Tech 01",
-      externalRoute,
-      currentStatus: status,
-      finalLocation: "",
-      createdAt: now,
-      updatedAt: now,
-      history: [{ status, by: createdBy, at: now, note: "Created" }],
-      notes: []
+      createdByRole,
+      assignedTo: "Tech 01",
+      currentStatus: STATUS.CREATED,
+      createdAt,
+      updatedAt: createdAt,
+      history: [{ status: STATUS.CREATED, by: createdBy, role: createdByRole, at: createdAt, note: "Order created" }],
+      notes: [],
+      invoice: null, // { invoiceNo, amount, uploadedAt, uploadedBy, status, note }
     };
   }
 
   let orders = [
-    mkOrder("NDCS-000128", "UID-89563425", "Crown", "Nurse 01", STATUS.ORDER_CREATED, true),
-    mkOrder("NDCS-000129", "UID-90550151", "Bridge", "Nurse 01", STATUS.IN_PROCESS, false),
-    mkOrder("NDCS-000130", "UID-77771234", "Denture", "Nurse 01", STATUS.DELIVERED_TO_CLINIC_COORDINATOR, false),
+    mkOrder("NDCS-000201", "UID-89563425", "Crown", "Clinician 01", ROLES.CLINICIAN),
+    mkOrder("NDCS-000202", "UID-90550151", "Bridge", "DSA 01", ROLES.DSA),
+    mkOrder("NDCS-000203", "UID-77771234", "Denture", "Clinician 01", ROLES.CLINICIAN),
   ];
+
+  // Seed some status progression for realism
+  setStatusInternal("NDCS-000201", STATUS.SUBMITTED_TO_LAB, "Clinician 01", ROLES.CLINICIAN, "Submitted to lab");
+  setStatusInternal("NDCS-000201", STATUS.RECEIVED_AT_LAB, "Tech 01", ROLES.TECH, "Received at lab");
+  setStatusInternal("NDCS-000201", STATUS.IN_PROCESS, "Tech 01", ROLES.TECH, "Work started");
+
+  setStatusInternal("NDCS-000202", STATUS.SUBMITTED_TO_LAB, "DSA 01", ROLES.DSA, "Submitted to lab");
+  setStatusInternal("NDCS-000203", STATUS.SUBMITTED_TO_LAB, "Clinician 01", ROLES.CLINICIAN, "Submitted to lab");
+  setStatusInternal("NDCS-000203", STATUS.RECEIVED_AT_LAB, "Lab Lead 01", ROLES.LEAD, "Received at lab");
 
   /********************
    * App State
@@ -580,48 +556,63 @@
   }
   function statusTag(s){
     const map = {};
-    map[STATUS.ORDER_CREATED] = {cls:"info", txt:"Order Created"};
+    map[STATUS.CREATED] = {cls:"info", txt:"Created"};
     map[STATUS.BARCODE_PRINTED] = {cls:"info", txt:"Barcode Printed"};
-    map[STATUS.PICKED_UP_FROM_DECOM_L11] = {cls:"info", txt:"Picked up (Decom L11)"};
-    map[STATUS.RECEIVED_AT_LAB_1] = {cls:"info", txt:"Received at Lab 1"};
+    map[STATUS.SUBMITTED_TO_LAB] = {cls:"info", txt:"Submitted to Lab"};
+    map[STATUS.RECEIVED_AT_LAB] = {cls:"info", txt:"Received at Lab"};
     map[STATUS.IN_PROCESS] = {cls:"warn", txt:"In Process"};
-    map[STATUS.DISPATCHED_TO_EXTERNAL_LAB] = {cls:"warn", txt:"Dispatched External"};
-    map[STATUS.RETURNED_TO_CENTRE] = {cls:"info", txt:"Returned to Centre"};
-    map[STATUS.COMPLETED_SENT_TO_CLINIC] = {cls:"ok", txt:"Completed / Sent to Clinic"};
-    map[STATUS.PICKED_UP_FROM_LAB_1] = {cls:"info", txt:"Picked up from Lab"};
-    map[STATUS.DELIVERED_TO_CLINIC_COORDINATOR] = {cls:"ok", txt:"Delivered to Coordinator"};
-    map[STATUS.FINAL_LOCATION_ASSIGNED] = {cls:"ok", txt:"Final Location Assigned"};
+    map[STATUS.COMPLETED] = {cls:"ok", txt:"Completed"};
+    map[STATUS.SENT_TO_CLINIC] = {cls:"ok", txt:"Sent to Clinic"};
+    map[STATUS.DELIVERED] = {cls:"ok", txt:"Delivered"};
+    map[STATUS.INVOICE_UPLOADED] = {cls:"info", txt:"Invoice Uploaded"};
+    map[STATUS.INVOICE_VERIFIED] = {cls:"ok", txt:"Invoice Verified"};
+    map[STATUS.INVOICE_FLAGGED] = {cls:"bad", txt:"Invoice Flagged"};
     const v = map[s] || {cls:"info", txt: statusLabel(s)};
     return `<span class="tag ${v.cls}"><span class="dot"></span>${v.txt}</span>`;
   }
 
   /********************
-   * Menu
+   * Internal status setter (no rerender)
+   ********************/
+  function setStatusInternal(orderId, newStatus, by, role, note){
+    const o = orders.find(x => x.orderId === orderId);
+    if(!o) return;
+    const at = nowISO();
+    o.currentStatus = newStatus;
+    o.updatedAt = at;
+    o.history.push({ status:newStatus, by, role, at, note: note || "" });
+  }
+
+  /********************
+   * Status setter (rerender)
+   ********************/
+  function setStatus(orderId, newStatus, by, role, note){
+    setStatusInternal(orderId, newStatus, by, role, note);
+    if(state.selectedOrderId === orderId && !$("pageOrderDetails").classList.contains("hidden")) renderOrderDetails();
+    if(!$("pageOrders").classList.contains("hidden")) renderOrders();
+    if(!$("pageDashboard").classList.contains("hidden")) renderDashboard();
+    if(!$("pageTechQueue").classList.contains("hidden")) renderTechQueue();
+    if(!$("pageLabLead").classList.contains("hidden")) renderLabLead();
+    if(!$("pageVerifier").classList.contains("hidden")) renderVerifier();
+  }
+
+  /********************
+   * Menu definitions (one portal, role-based views)
    ********************/
   const MENU_DEFS = [
     { id:"dashboard", label:"Dashboard", roles:Object.values(ROLES) },
     { id:"orders", label:"Orders", roles:Object.values(ROLES) },
-    { id:"create", label:"Create Order", roles:[ROLES.NURSE] },
-    { id:"scan", label:"Scan", roles:[ROLES.HA, ROLES.TECH, ROLES.DISPATCH] },
-    { id:"dispatch", label:"Dispatch", roles:[ROLES.DISPATCH] },
-    { id:"coordinator", label:"Coordinator", roles:[ROLES.COORD] },
-    { id:"supervisor", label:"Supervisor", roles:[ROLES.SUP] },
+    { id:"create", label:"Create Order", roles:[ROLES.CLINICIAN, ROLES.DSA] },
+    { id:"scan", label:"Scan / Search", roles:[ROLES.DSA, ROLES.TECH, ROLES.LEAD, ROLES.ADMIN] },
+    { id:"techQueue", label:"Lab Operations", roles:[ROLES.TECH, ROLES.LEAD] },
+    { id:"labLead", label:"Lab Lead", roles:[ROLES.LEAD] },
+    { id:"verifier", label:"Invoice Verification", roles:[ROLES.VERIFIER] },
     { id:"admin", label:"Admin", roles:[ROLES.ADMIN] },
   ];
 
   /********************
-   * Login
+   * Login & boot
    ********************/
-  $("btnSelectRole").addEventListener("click", () => {
-    $("rolePicker").classList.toggle("hidden");
-    renderRolePick();
-  });
-
-  $("btnLogin").addEventListener("click", () => {
-    // Placeholder login
-    toast("Select Role to sign in.");
-  });
-
   $("btnLogout").addEventListener("click", () => {
     state.user=null; state.activeMenuId="dashboard"; state.selectedOrderId=null;
     $("app").classList.add("hidden");
@@ -634,7 +625,10 @@
     users.forEach(u => {
       const div = document.createElement("div");
       div.className = "role-card";
-      div.innerHTML = `<div class="r">${u.role}</div><div class="d">Sign in as <b>${u.name}</b></div>`;
+      div.innerHTML = `
+        <div class="r">${u.role}</div>
+        <div class="d">Sign in as <b>${u.name}</b></div>
+      `;
       div.addEventListener("click", () => signIn(u));
       wrap.appendChild(div);
     });
@@ -650,21 +644,19 @@
     navigate("dashboard");
   }
 
-  /********************
-   * Navigation
-   ********************/
   function buildMenu(){
     const menu = $("menu");
     menu.innerHTML = "";
     MENU_DEFS.filter(m => m.roles.includes(state.user.role)).forEach(m => {
       const btn = document.createElement("button");
       btn.dataset.menuId = m.id;
-      btn.innerHTML = `<span>${m.label}</span><span class="pill"> </span>`;
+      btn.innerHTML = `<span>${m.label}</span><span class="pill"></span>`;
       btn.addEventListener("click", () => navigate(m.id));
       menu.appendChild(btn);
     });
     setActiveMenu();
   }
+
   function setActiveMenu(){
     [...$("menu").querySelectorAll("button")].forEach(b => {
       b.classList.toggle("active", b.dataset.menuId === state.activeMenuId);
@@ -674,8 +666,7 @@
   function hideAllPages(){
     [
       "pageDashboard","pageOrders","pageCreateOrder","pageOrderDetails",
-      "pageScanHA","pageScanTech","pageScanDispatch",
-      "pageDispatch","pageCoordinator","pageSupervisor","pageAdmin"
+      "pageScan","pageTechQueue","pageLabLead","pageVerifier","pageAdmin"
     ].forEach(p => $(p).classList.add("hidden"));
   }
 
@@ -700,101 +691,121 @@
 
     if(menuId === "create"){
       $("pageTitle").textContent = "Create Order";
-      $("pageSubtitle").textContent = "Create a new laboratory order";
+      $("pageSubtitle").textContent = "Clinician / DSA";
       hideAllPages(); $("pageCreateOrder").classList.remove("hidden");
       renderCreateOrder(); return;
     }
 
     if(menuId === "scan"){
-      hideAllPages();
-      if(state.user.role === ROLES.HA){
-        $("pageTitle").textContent = "Scan";
-        $("pageSubtitle").textContent = "Health Attendant";
-        $("pageScanHA").classList.remove("hidden");
-        renderScanRole("HA");
-        return;
-      }
-      if(state.user.role === ROLES.TECH){
-        $("pageTitle").textContent = "Scan";
-        $("pageSubtitle").textContent = "Dental Technician";
-        $("pageScanTech").classList.remove("hidden");
-        renderScanRole("TECH");
-        return;
-      }
-      if(state.user.role === ROLES.DISPATCH){
-        $("pageTitle").textContent = "Scan";
-        $("pageSubtitle").textContent = "Dispatch Staff";
-        $("pageScanDispatch").classList.remove("hidden");
-        renderScanRole("DISPATCH");
-        return;
-      }
-      return;
+      $("pageTitle").textContent = "Scan / Search";
+      $("pageSubtitle").textContent = "Barcode or Order ID lookup";
+      hideAllPages(); $("pageScan").classList.remove("hidden");
+      renderScan(); return;
     }
 
-    if(menuId === "dispatch"){
-      $("pageTitle").textContent = "Dispatch";
-      $("pageSubtitle").textContent = "External routing and delivery preparation";
-      hideAllPages(); $("pageDispatch").classList.remove("hidden");
-      renderDispatch(); return;
+    if(menuId === "techQueue"){
+      $("pageTitle").textContent = "Lab Operations";
+      $("pageSubtitle").textContent = "Technician queue and status updates";
+      hideAllPages(); $("pageTechQueue").classList.remove("hidden");
+      renderTechQueue(); return;
     }
 
-    if(menuId === "coordinator"){
-      $("pageTitle").textContent = "Coordinator";
-      $("pageSubtitle").textContent = "Final location assignment";
-      hideAllPages(); $("pageCoordinator").classList.remove("hidden");
-      renderCoordinator(); return;
+    if(menuId === "labLead"){
+      $("pageTitle").textContent = "Lab Lead";
+      $("pageSubtitle").textContent = "Allocation, overrides, and bottlenecks";
+      hideAllPages(); $("pageLabLead").classList.remove("hidden");
+      renderLabLead(); return;
     }
 
-    if(menuId === "supervisor"){
-      $("pageTitle").textContent = "Supervisor";
-      $("pageSubtitle").textContent = "Performance and turnaround monitoring";
-      hideAllPages(); $("pageSupervisor").classList.remove("hidden");
-      renderSupervisor(); return;
+    if(menuId === "verifier"){
+      $("pageTitle").textContent = "Invoice Verification";
+      $("pageSubtitle").textContent = "Upload, match, verify, flag";
+      hideAllPages(); $("pageVerifier").classList.remove("hidden");
+      renderVerifier(); return;
     }
 
     if(menuId === "admin"){
       $("pageTitle").textContent = "Admin";
-      $("pageSubtitle").textContent = "Users and audit logs";
+      $("pageSubtitle").textContent = "Users, RBAC, and audit logs";
       hideAllPages(); $("pageAdmin").classList.remove("hidden");
       renderAdmin(); return;
     }
   }
 
   /********************
+   * Role-based filtering helpers
+   ********************/
+  function visibleOrdersForRole(list){
+    const role = state.user.role;
+    const name = state.user.name;
+
+    if(role === ROLES.CLINICIAN){
+      // Only what clinician created (simplified)
+      return list.filter(o => o.createdBy === name || o.createdByRole === ROLES.CLINICIAN);
+    }
+    if(role === ROLES.DSA){
+      // Orders created by DSA + optionally clinic-wide; keep simple: all
+      return list;
+    }
+    if(role === ROLES.TECH){
+      return list.filter(o => o.assignedTo === name);
+    }
+    if(role === ROLES.LEAD){
+      return list;
+    }
+    if(role === ROLES.VERIFIER){
+      return list;
+    }
+    if(role === ROLES.ADMIN){
+      return list;
+    }
+    return list;
+  }
+
+  /********************
    * Dashboard
    ********************/
-  function countByStatus(){
+  function countByStatus(list){
     const m = {};
-    orders.forEach(o => m[o.currentStatus] = (m[o.currentStatus] || 0) + 1);
+    list.forEach(o => m[o.currentStatus] = (m[o.currentStatus] || 0) + 1);
     return m;
   }
 
   function renderDashboard(){
     const host = $("pageDashboard");
-    const counts = countByStatus();
+    const list = visibleOrdersForRole([...orders]);
+    const counts = countByStatus(list);
+
+    const inProcess = counts[STATUS.IN_PROCESS] || 0;
+    const pending = (counts[STATUS.SUBMITTED_TO_LAB] || 0) + (counts[STATUS.RECEIVED_AT_LAB] || 0);
+    const completed = counts[STATUS.COMPLETED] || 0;
 
     host.innerHTML = `
       <div class="card">
         <div class="hd">
-          <h3>Order Summary</h3>
-          <span class="pill">${orders.length} total</span>
+          <h3>Summary</h3>
+          <span class="pill">${list.length} orders</span>
         </div>
         <div class="bd">
-          <div class="row">
-            <div>
+          <div class="kpi">
+            <div class="box">
+              <div class="muted small">Pending (Submitted / Received)</div>
+              <div class="v">${pending}</div>
+            </div>
+            <div class="box">
               <div class="muted small">In Process</div>
-              <div style="font-weight:800; font-size:20px; margin-top:4px">${counts[STATUS.IN_PROCESS] || 0}</div>
+              <div class="v">${inProcess}</div>
             </div>
-            <div>
-              <div class="muted small">Delivered to Coordinator</div>
-              <div style="font-weight:800; font-size:20px; margin-top:4px">${counts[STATUS.DELIVERED_TO_CLINIC_COORDINATOR] || 0}</div>
+            <div class="box">
+              <div class="muted small">Completed</div>
+              <div class="v">${completed}</div>
             </div>
           </div>
+
           <div class="divider"></div>
-          <div class="muted small">Latest Updates</div>
-          <div style="margin-top:8px">
-            ${renderRecentUpdates()}
-          </div>
+
+          <div class="muted small">Recent Activity</div>
+          <div style="margin-top:8px">${renderRecentUpdates(list)}</div>
         </div>
       </div>
 
@@ -804,36 +815,26 @@
           <button class="btn" onclick="navigate('orders')">Open Orders</button>
         </div>
         <div class="bd">
-          ${renderWorklistHTML()}
+          ${renderWorklist(list)}
         </div>
       </div>
     `;
   }
 
-  function renderRecentUpdates(){
-    const audit = orders.flatMap(o => o.history.map(h => ({ orderId:o.orderId, ...h })))
+  function renderRecentUpdates(list){
+    const audit = list.flatMap(o => o.history.map(h => ({ orderId:o.orderId, ...h })))
       .sort((a,b)=> new Date(b.at) - new Date(a.at))
       .slice(0, 6);
 
-    const rows = audit.map(a => `
+    return audit.map(a => `
       <div style="padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--soft); margin-top:8px">
         <div class="small"><b class="mono">${a.orderId}</b> · ${statusLabel(a.status)}</div>
-        <div class="small muted" style="margin-top:4px">${a.by} · ${fmt(a.at)}</div>
+        <div class="small muted" style="margin-top:4px">${a.by} (${a.role}) · ${fmt(a.at)}</div>
       </div>
-    `).join("");
-
-    return rows || `<div class="small muted">No recent updates.</div>`;
+    `).join("") || `<div class="small muted">No recent activity.</div>`;
   }
 
-  function renderWorklistHTML(){
-    const role = state.user.role;
-    let list = orders;
-
-    if(role === ROLES.TECH) list = orders.filter(o => o.assignedTo === "Tech 01");
-    if(role === ROLES.DISPATCH) list = orders.filter(o => o.externalRoute);
-    if(role === ROLES.COORD) list = orders.filter(o => o.currentStatus === STATUS.DELIVERED_TO_CLINIC_COORDINATOR);
-    if(role === ROLES.HA) list = orders.filter(o => [STATUS.ORDER_CREATED, STATUS.COMPLETED_SENT_TO_CLINIC].includes(o.currentStatus));
-
+  function renderWorklist(list){
     const rows = list.slice(0, 6).map(o => `
       <tr>
         <td class="mono">${o.orderId}</td>
@@ -856,7 +857,7 @@
           </tr>
         </thead>
         <tbody>
-          ${rows || `<tr><td colspan="5" class="muted">No items available.</td></tr>`}
+          ${rows || `<tr><td colspan="5" class="muted">No items.</td></tr>`}
         </tbody>
       </table>
     `;
@@ -876,26 +877,17 @@
       </select>
       <button class="btn" id="btnSearch">Search</button>
       ${CAN.createOrder(state.user.role) ? `<button class="btn primary" onclick="navigate('create')">Create Order</button>` : ``}
-      ${CAN.scan(state.user.role) ? `<button class="btn" onclick="navigate('scan')">Scan</button>` : ``}
+      ${CAN.scanSearch(state.user.role) ? `<button class="btn" onclick="navigate('scan')">Scan / Search</button>` : ``}
     `;
 
     const qEl = $("q");
     const sEl = $("statusFilter");
-    $("btnSearch").onclick = () => draw();
-
-    function roleFilter(list){
-      const role = state.user.role;
-      if(role === ROLES.TECH) return list.filter(o => o.assignedTo === "Tech 01");
-      if(role === ROLES.DISPATCH) return list.filter(o => o.externalRoute || [STATUS.DISPATCHED_TO_EXTERNAL_LAB, STATUS.RETURNED_TO_CENTRE].includes(o.currentStatus));
-      if(role === ROLES.COORD) return list.filter(o => [STATUS.DELIVERED_TO_CLINIC_COORDINATOR, STATUS.FINAL_LOCATION_ASSIGNED].includes(o.currentStatus));
-      return list;
-    }
 
     function draw(){
       const q = (qEl.value || "").trim().toLowerCase();
       const sf = sEl.value;
 
-      let list = roleFilter([...orders]);
+      let list = visibleOrdersForRole([...orders]);
 
       if(q){
         list = list.filter(o =>
@@ -946,19 +938,21 @@
       `;
     }
 
+    $("btnSearch").onclick = () => draw();
     draw();
   }
 
   /********************
-   * Create order
+   * Create Order (Clinician / DSA)
    ********************/
   function renderCreateOrder(){
     const host = $("pageCreateOrder");
+
     host.innerHTML = `
       <div class="card">
         <div class="hd">
           <h3>Create New Order</h3>
-          <span class="pill">Nurse</span>
+          <span class="pill">${state.user.role}</span>
         </div>
         <div class="bd">
           <div class="row">
@@ -976,12 +970,15 @@
               </select>
             </div>
           </div>
+
           <div style="margin-top:10px">
             <label class="small muted">Notes</label>
             <input id="co_note" class="input" style="width:100%" placeholder="Optional notes"/>
           </div>
+
           <div class="inline" style="margin-top:12px">
-            <button class="btn primary" id="co_submit">Create Order</button>
+            <button class="btn primary" id="co_submit">Create</button>
+            <button class="btn" id="co_submitToLab">Create & Submit to Lab</button>
             <button class="btn" onclick="navigate('orders')">Cancel</button>
           </div>
         </div>
@@ -989,44 +986,56 @@
 
       <div class="card">
         <div class="hd">
-          <h3>Barcode Label</h3>
-          <span class="pill">Print</span>
+          <h3>Barcode</h3>
+          <span class="pill">Tier 2</span>
         </div>
         <div class="bd">
-          <div id="printArea" class="muted small">Create an order to generate a printable label.</div>
+          <div id="printArea" class="muted small">Create an order to generate barcode.</div>
         </div>
       </div>
     `;
 
-    $("co_submit").onclick = () => {
+    function createBase(submitToLab){
       const uid = ($("co_uid").value || "").trim();
       const type = $("co_type").value;
       const note = ($("co_note").value || "").trim();
       if(!uid){ toast("Patient UID is required."); return; }
 
-      const nextNum = String(orders.length + 131).padStart(6, "0");
+      const nextNum = String(orders.length + 210).padStart(6, "0");
       const orderId = `NDCS-${nextNum}`;
-      const o = mkOrder(orderId, uid, type, state.user.name, STATUS.ORDER_CREATED, false);
-      if(note) o.notes.push({ by: state.user.name, at: new Date().toISOString(), text: note });
+
+      const o = mkOrder(orderId, uid, type, state.user.name, state.user.role);
+      if(note) o.notes.push({ by: state.user.name, role: state.user.role, at: nowISO(), text: note });
 
       orders = [o, ...orders];
+
+      if(submitToLab){
+        setStatus(o.orderId, STATUS.SUBMITTED_TO_LAB, state.user.name, state.user.role, "Submitted to lab");
+      } else {
+        renderDashboard();
+      }
+
       renderCreateOrder();
-      renderPrintLabel(o);
-      toast(`Order created: ${orderId}`);
-    };
+      renderPrint(o);
+      toast(`Created: ${orderId}`);
+    }
+
+    $("co_submit").onclick = () => createBase(false);
+    $("co_submitToLab").onclick = () => createBase(true);
   }
 
-  function renderPrintLabel(order){
+  function renderPrint(order){
+    const canPrint = CAN.printBarcode(state.user.role);
     $("printArea").innerHTML = `
       <div class="card" style="border:1px dashed rgba(15,23,42,.18); box-shadow:none;">
         <div class="bd">
-          <div class="muted small">Label Preview</div>
-          <div style="font-weight:900; font-size:18px; margin-top:6px" class="mono">${order.orderId}</div>
-          <div class="muted small" style="margin-top:4px">Patient UID: <span class="mono">${order.patientUID}</span></div>
-          <div class="muted small">Barcode: <span class="mono">${order.barcode}</span></div>
+          <div class="muted small">Barcode</div>
+          <div style="font-weight:900; font-size:18px; margin-top:6px" class="mono">${order.barcode}</div>
+          <div class="muted small" style="margin-top:6px">Order: <span class="mono">${order.orderId}</span></div>
+          <div class="muted small">Patient UID: <span class="mono">${order.patientUID}</span></div>
           <div class="divider"></div>
           <div class="inline">
-            <button class="btn primary" onclick="printLabel('${order.orderId}')">Print</button>
+            ${canPrint ? `<button class="btn primary" onclick="printBarcode('${order.orderId}')">Print Barcode</button>` : `<span class="muted small">Printing available for DSA role.</span>`}
             <button class="btn" onclick="openOrder('${order.orderId}')">Open Order</button>
           </div>
         </div>
@@ -1034,20 +1043,20 @@
     `;
   }
 
-  function printLabel(orderId){
+  function printBarcode(orderId){
     const o = orders.find(x => x.orderId === orderId);
     if(!o) return;
-    setStatus(o.orderId, STATUS.BARCODE_PRINTED, state.user.name, "Barcode printed");
+    setStatus(orderId, STATUS.BARCODE_PRINTED, state.user.name, state.user.role, "Barcode printed");
     window.print();
   }
 
   /********************
-   * Order details
+   * Order Details
    ********************/
   function openOrder(orderId){
     state.selectedOrderId = orderId;
     $("pageTitle").textContent = "Order Details";
-    $("pageSubtitle").textContent = "Order information and history";
+    $("pageSubtitle").textContent = "Information, actions, and audit trail";
     hideAllPages();
     $("pageOrderDetails").classList.remove("hidden");
     [...$("menu").querySelectorAll("button")].forEach(b => b.classList.remove("active"));
@@ -1061,7 +1070,7 @@
 
     $("toolbar").innerHTML = `
       <button class="btn" onclick="navigate('orders')">Back</button>
-      ${CAN.scan(state.user.role) ? `<button class="btn" onclick="navigate('scan')">Scan</button>` : ``}
+      ${CAN.scanSearch(state.user.role) ? `<button class="btn" onclick="navigate('scan')">Scan / Search</button>` : ``}
       <button class="btn" onclick="navigate('dashboard')">Dashboard</button>
     `;
 
@@ -1069,7 +1078,7 @@
       <div class="card">
         <div class="hd">
           <h3>Order Information</h3>
-          <div class="right">
+          <div class="inline">
             <span class="pill mono">${o.orderId}</span>
             ${statusTag(o.currentStatus)}
           </div>
@@ -1078,28 +1087,28 @@
           <div class="row">
             <div>
               <div class="muted small">Patient UID</div>
-              <div class="mono" style="font-weight:800">${o.patientUID}</div>
+              <div class="mono" style="font-weight:900">${o.patientUID}</div>
             </div>
             <div>
               <div class="muted small">Order Type</div>
-              <div style="font-weight:800">${o.orderType}</div>
+              <div style="font-weight:900">${o.orderType}</div>
             </div>
           </div>
 
           <div class="row" style="margin-top:10px">
             <div>
               <div class="muted small">Barcode</div>
-              <div class="mono" style="font-weight:800">${o.barcode}</div>
+              <div class="mono" style="font-weight:900">${o.barcode}</div>
             </div>
             <div>
-              <div class="muted small">Assigned</div>
-              <div style="font-weight:800">${o.assignedTo}</div>
+              <div class="muted small">Assigned To</div>
+              <div style="font-weight:900">${o.assignedTo}</div>
             </div>
           </div>
 
           <div class="divider"></div>
-          <div class="muted small">Created by</div>
-          <div class="small"><b>${o.createdBy}</b> · ${fmt(o.createdAt)}</div>
+          <div class="muted small">Created</div>
+          <div class="small"><b>${o.createdBy}</b> (${o.createdByRole}) · ${fmt(o.createdAt)}</div>
           <div class="muted small" style="margin-top:8px">Last updated</div>
           <div class="small">${fmt(o.updatedAt)}</div>
         </div>
@@ -1111,7 +1120,7 @@
           <span class="pill">${state.user.role}</span>
         </div>
         <div class="bd">
-          ${renderActionsForRole(o)}
+          ${renderActions(o)}
           <div class="divider"></div>
           <div class="muted small">Notes</div>
           ${renderNotes(o)}
@@ -1120,7 +1129,7 @@
 
       <div class="card" style="grid-column: 1 / -1">
         <div class="hd">
-          <h3>Status History</h3>
+          <h3>Audit Trail</h3>
           <span class="pill">${o.history.length}</span>
         </div>
         <div class="bd">
@@ -1128,7 +1137,8 @@
             <thead>
               <tr>
                 <th>Status</th>
-                <th>Updated By</th>
+                <th>User</th>
+                <th>Role</th>
                 <th>Timestamp</th>
                 <th>Note</th>
               </tr>
@@ -1138,6 +1148,7 @@
                 <tr>
                   <td>${statusLabel(h.status)}</td>
                   <td>${h.by}</td>
+                  <td>${h.role}</td>
                   <td>${fmt(h.at)}</td>
                   <td class="muted">${escapeHTML(h.note || "")}</td>
                 </tr>
@@ -1149,94 +1160,95 @@
     `;
   }
 
-  function renderActionsForRole(o){
+  function renderActions(o){
     const role = state.user.role;
 
-    if(role === ROLES.NURSE){
-      return `
+    const blocks = [];
+
+    // Clinician / DSA
+    if(CAN.createOrder(role)){
+      blocks.push(`
         <div class="inline">
-          <button class="btn primary" onclick="printLabel('${o.orderId}')">Print Barcode</button>
+          <button class="btn" ${o.currentStatus === STATUS.SUBMITTED_TO_LAB ? "disabled" : ""} onclick="setStatus('${o.orderId}','${STATUS.SUBMITTED_TO_LAB}','${state.user.name}','${role}','Submitted to lab')">Submit to Lab</button>
+          ${CAN.printBarcode(role) ? `<button class="btn primary" onclick="printBarcode('${o.orderId}')">Print Barcode</button>` : ``}
+          ${CAN.setDelivered(role) ? `<button class="btn" onclick="setStatus('${o.orderId}','${STATUS.DELIVERED}','${state.user.name}','${role}','Delivered to clinic')">Mark Delivered</button>` : ``}
         </div>
-      `;
+      `);
     }
 
-    if([ROLES.TECH, ROLES.LAB].includes(role)){
-      return `
-        <div class="inline">
-          <button class="btn primary" onclick="setStatus('${o.orderId}','${STATUS.IN_PROCESS}','${state.user.name}','Set to In Process')">Mark In Process</button>
+    // Technician / Lead processing
+    if(CAN.setReceivedAtLab(role)){
+      blocks.push(`
+        <div class="inline" style="margin-top:10px">
+          <button class="btn" onclick="setStatus('${o.orderId}','${STATUS.RECEIVED_AT_LAB}','${state.user.name}','${role}','Received at lab')">Receive at Lab</button>
+          <button class="btn" onclick="setStatus('${o.orderId}','${STATUS.IN_PROCESS}','${state.user.name}','${role}','In process')">Mark In Process</button>
+          <button class="btn primary" onclick="setStatus('${o.orderId}','${STATUS.COMPLETED}','${state.user.name}','${role}','Completed')">Mark Completed</button>
         </div>
-      `;
+      `);
     }
 
-    if(role === ROLES.DISPATCH){
-      return `
-        <div class="inline">
-          <button class="btn" onclick="setStatus('${o.orderId}','${STATUS.DISPATCHED_TO_EXTERNAL_LAB}','${state.user.name}','Dispatched to external lab')">Dispatch External</button>
-          <button class="btn" onclick="setStatus('${o.orderId}','${STATUS.RETURNED_TO_CENTRE}','${state.user.name}','Returned to centre')">Mark Returned</button>
-          <button class="btn primary" onclick="setStatus('${o.orderId}','${STATUS.COMPLETED_SENT_TO_CLINIC}','${state.user.name}','Completed and sent to clinic')">Completed, Sent to Clinic</button>
+    // Lead sends to clinic
+    if(CAN.setSentToClinic(role)){
+      blocks.push(`
+        <div class="inline" style="margin-top:10px">
+          <button class="btn" onclick="setStatus('${o.orderId}','${STATUS.SENT_TO_CLINIC}','${state.user.name}','${role}','Sent to clinic')">Send to Clinic</button>
         </div>
-      `;
+      `);
     }
 
-    if(role === ROLES.COORD){
-      return `
-        <div class="row">
+    // Verifier invoice quick actions (optional on order detail)
+    if(role === ROLES.VERIFIER){
+      const inv = o.invoice;
+      blocks.push(`
+        <div class="row" style="margin-top:10px">
           <div>
-            <label class="small muted">Level</label>
-            <select id="lvl" style="width:100%">
-              <option value="L11">L11</option>
-              <option value="L12" selected>L12</option>
-              <option value="L13">L13</option>
-              <option value="L14">L14</option>
-            </select>
+            <label class="small muted">Invoice No.</label>
+            <input id="invNo" class="input" style="width:100%" placeholder="e.g. INV-2026-001" value="${inv ? escapeHTML(inv.invoiceNo) : ""}"/>
           </div>
           <div>
-            <label class="small muted">Room / Location</label>
-            <input id="room" class="input" style="width:100%" placeholder="e.g. Room 14 / Shared Cupboard"/>
+            <label class="small muted">Amount (SGD)</label>
+            <input id="invAmt" class="input" style="width:100%" placeholder="e.g. 120.00" value="${inv ? escapeHTML(inv.amount) : ""}"/>
           </div>
         </div>
         <div class="inline" style="margin-top:10px">
-          <button class="btn primary" onclick="assignFinalLocation('${o.orderId}')">Save Final Location</button>
+          <button class="btn" onclick="uploadInvoiceFromDetail('${o.orderId}')">Upload</button>
+          <button class="btn primary" onclick="verifyInvoiceFromDetail('${o.orderId}')">Verify</button>
+          <button class="btn" onclick="flagInvoiceFromDetail('${o.orderId}')">Flag</button>
         </div>
-      `;
+      `);
     }
 
-    if(role === ROLES.ADMIN){
-      return `
+    // Admin / Lead override
+    if(CAN.overrideStatus(role)){
+      blocks.push(`
+        <div class="divider"></div>
         <div class="row">
           <div>
-            <label class="small muted">Set Status</label>
-            <select id="adminStatus" style="width:100%">
+            <label class="small muted">Override Status</label>
+            <select id="ovStatus" style="width:100%">
               ${Object.values(STATUS).map(s => `<option value="${s}">${statusLabel(s)}</option>`).join("")}
             </select>
           </div>
           <div>
             <label class="small muted">Reason</label>
-            <input id="adminReason" class="input" style="width:100%" placeholder="Required"/>
+            <input id="ovReason" class="input" style="width:100%" placeholder="Required"/>
           </div>
         </div>
         <div class="inline" style="margin-top:10px">
-          <button class="btn primary" onclick="adminOverride('${o.orderId}')">Apply</button>
+          <button class="btn primary" onclick="applyOverride('${o.orderId}')">Apply Override</button>
         </div>
-      `;
+      `);
     }
 
-    if(role === ROLES.HA){
-      return `<div class="muted small">Use Scan to update pickup/delivery events.</div>`;
-    }
-
-    if(role === ROLES.SUP){
-      return `<div class="muted small">Supervisor has access to monitoring screens.</div>`;
-    }
-
-    return `<div class="muted small">No actions available.</div>`;
+    return blocks.join("") || `<div class="muted small">No actions available for this role.</div>`;
   }
 
   function renderNotes(o){
-    const canAdd = [ROLES.LAB, ROLES.TECH, ROLES.DISPATCH, ROLES.ADMIN].includes(state.user.role);
+    const canAdd = [ROLES.TECH, ROLES.LEAD, ROLES.ADMIN, ROLES.CLINICIAN, ROLES.DSA].includes(state.user.role);
+
     const list = o.notes.map(n => `
       <div style="padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--soft); margin-top:10px">
-        <div class="small"><b>${n.by}</b> <span class="muted">· ${fmt(n.at)}</span></div>
+        <div class="small"><b>${n.by}</b> (${n.role}) <span class="muted">· ${fmt(n.at)}</span></div>
         <div class="small" style="margin-top:6px">${escapeHTML(n.text)}</div>
       </div>
     `).join("");
@@ -1258,311 +1270,144 @@
     if(!o) return;
     const t = ($("noteText").value || "").trim();
     if(!t){ toast("Note is empty."); return; }
-    o.notes.push({ by: state.user.name, at: new Date().toISOString(), text: t });
-    o.updatedAt = new Date().toISOString();
+    o.notes.push({ by: state.user.name, role: state.user.role, at: nowISO(), text: t });
+    o.updatedAt = nowISO();
     renderOrderDetails();
     toast("Note added.");
   }
 
-  function assignFinalLocation(orderId){
+  function applyOverride(orderId){
     const o = orders.find(x => x.orderId === orderId);
     if(!o) return;
-    const lvl = $("lvl").value;
-    const room = ($("room").value || "").trim();
-    if(!room){ toast("Room/location required."); return; }
-    o.finalLocation = `${lvl} ${room}`;
-    setStatus(orderId, STATUS.FINAL_LOCATION_ASSIGNED, state.user.name, `Final location: ${o.finalLocation}`);
-    toast("Final location saved.");
-  }
-
-  function adminOverride(orderId){
-    const o = orders.find(x => x.orderId === orderId);
-    if(!o) return;
-    const s = $("adminStatus").value;
-    const reason = ($("adminReason").value || "").trim();
+    const s = $("ovStatus").value;
+    const reason = ($("ovReason").value || "").trim();
     if(!reason){ toast("Reason required."); return; }
-    setStatus(orderId, s, state.user.name, `Override: ${reason}`);
-    toast("Updated.");
-  }
-
-  function setStatus(orderId, newStatus, by, note){
-    const o = orders.find(x => x.orderId === orderId);
-    if(!o) return;
-    const now = new Date().toISOString();
-    o.currentStatus = newStatus;
-    o.updatedAt = now;
-    o.history.push({ status:newStatus, by, at: now, note: note || "" });
-
-    if(state.selectedOrderId === orderId && !$("pageOrderDetails").classList.contains("hidden")) renderOrderDetails();
-    if(!$("pageOrders").classList.contains("hidden")) renderOrders();
-    if(!$("pageDashboard").classList.contains("hidden")) renderDashboard();
+    setStatus(orderId, s, state.user.name, state.user.role, `Override: ${reason}`);
+    toast("Override applied.");
   }
 
   /********************
-   * Scan (split by role)
+   * Scan / Search (Tier 2)
+   * Simple: user enters Order ID or Barcode; system resolves and can set status if permitted
    ********************/
   function resolveOrder(code){
-    const c = code.toUpperCase();
-    return orders.find(o => o.barcode.toUpperCase() === c || o.orderId.toUpperCase() === c) || null;
+    const c = (code || "").trim().toUpperCase();
+    if(!c) return null;
+    return orders.find(o => o.orderId.toUpperCase() === c || o.barcode.toUpperCase() === c) || null;
   }
 
-  function renderScanRole(which){
+  function renderScan(){
+    const host = $("pageScan");
+
     $("toolbar").innerHTML = `
       <button class="btn" onclick="navigate('orders')">Orders</button>
       <button class="btn" onclick="navigate('dashboard')">Dashboard</button>
     `;
 
-    if(which === "HA"){
-      $("pageScanHA").innerHTML = scanPageHTML("Health Attendant", HA_SCAN_ACTIONS, true);
-      bindScanHandlers();
-      return;
-    }
-    if(which === "TECH"){
-      $("pageScanTech").innerHTML = scanPageHTML("Dental Technician", TECH_SCAN_ACTIONS, false);
-      bindScanHandlers();
-      return;
-    }
-    if(which === "DISPATCH"){
-      $("pageScanDispatch").innerHTML = scanPageHTML("Dispatch Staff", DISPATCH_SCAN_ACTIONS, true);
-      bindScanHandlers();
-      return;
-    }
-  }
-
-  function scanPageHTML(roleTitle, actions, bulkEnabled){
-    const actionsHTML = actions.map(a => `
-      <button class="scan-action" data-status="${a.status}">
-        <div class="t">${a.title}</div>
-        <div class="s">${a.hint}</div>
-      </button>
-    `).join("");
-
-    return `
+    host.innerHTML = `
       <div class="card">
         <div class="hd">
-          <h3>Scan</h3>
-          <span class="pill">${roleTitle}</span>
+          <h3>Lookup</h3>
+          <span class="pill">${state.user.role}</span>
         </div>
         <div class="bd">
-          <div class="muted small">Scan Action</div>
-          <div class="scan-grid" style="margin-top:8px">
-            ${actionsHTML}
-          </div>
-
-          <div class="divider"></div>
-
-          <div class="muted small">Barcode / Order ID</div>
-          <input id="scanCode" class="input mono" style="width:100%; margin-top:6px" placeholder="e.g. BC-NDCS-000128 or NDCS-000128"/>
+          <div class="muted small">Barcode or Order ID</div>
+          <input id="scanCode" class="input mono" style="width:100%; margin-top:6px" placeholder="e.g. BC-NDCS-000201 or NDCS-000201"/>
 
           <div class="inline" style="margin-top:10px">
-            <button class="btn primary" id="btnSubmitScan">Submit</button>
-            <button class="btn" id="btnFillSample">Sample</button>
+            <button class="btn primary" id="btnLookup">Lookup</button>
+            <button class="btn" id="btnSample">Sample</button>
           </div>
 
           <div class="divider"></div>
-
           <div class="muted small">Result</div>
-          <div id="scanResult" class="small muted" style="margin-top:6px"> </div>
+          <div id="scanResult" class="small muted" style="margin-top:6px"></div>
         </div>
       </div>
 
-      <div class="card ${bulkEnabled ? "" : "hidden"}">
+      <div class="card">
         <div class="hd">
-          <h3>Bulk Scan</h3>
-          <span class="pill">Batch</span>
+          <h3>Quick Updates</h3>
+          <span class="pill">Optional</span>
         </div>
         <div class="bd">
-          <div class="muted small">Barcodes (one per line)</div>
-          <textarea id="bulkCodes" class="input mono" style="width:100%; height:140px; margin-top:6px"></textarea>
+          <div class="muted small">Allowed updates depend on role.</div>
           <div class="inline" style="margin-top:10px">
-            <button class="btn" id="btnBulkApply">Apply</button>
-            <button class="btn" id="btnBulkSample">Sample</button>
+            <button class="btn" id="btnReceive" ${CAN.setReceivedAtLab(state.user.role) ? "" : "disabled"}>Receive at Lab</button>
+            <button class="btn" id="btnInProcess" ${CAN.setInProcess(state.user.role) ? "" : "disabled"}>In Process</button>
+            <button class="btn" id="btnCompleted" ${CAN.setCompleted(state.user.role) ? "" : "disabled"}>Completed</button>
           </div>
         </div>
       </div>
     `;
-  }
 
-  function bindScanHandlers(){
-    const actionButtons = [...document.querySelectorAll(".scan-action")];
-    let selectedStatus = actionButtons[0]?.dataset.status || null;
+    let current = null;
 
-    const setSelectedUI = () => {
-      actionButtons.forEach(b => {
-        const on = b.dataset.status === selectedStatus;
-        b.style.borderColor = on ? "rgba(14,165,233,.40)" : "var(--line)";
-        b.style.background = on ? "rgba(14,165,233,.06)" : "#fff";
-      });
-    };
-    setSelectedUI();
-
-    actionButtons.forEach(b => {
-      b.addEventListener("click", () => {
-        selectedStatus = b.dataset.status;
-        setSelectedUI();
-      });
-    });
-
-    $("btnFillSample").onclick = () => {
-      $("scanCode").value = orders[0]?.barcode || "BC-NDCS-000128";
+    $("btnSample").onclick = () => {
+      $("scanCode").value = orders[0]?.barcode || "BC-NDCS-000201";
     };
 
-    $("btnSubmitScan").onclick = () => {
-      const code = ($("scanCode").value || "").trim();
-      if(!selectedStatus){ toast("Select a scan action."); return; }
-      if(!code){ toast("Enter barcode or order ID."); return; }
-
+    $("btnLookup").onclick = () => {
+      const code = $("scanCode").value;
       const o = resolveOrder(code);
-      if(!o){ toast("Order not found."); return; }
+      if(!o){ toast("Order not found."); $("scanResult").textContent = ""; current = null; return; }
+      current = o;
+      $("scanResult").innerHTML = `
+        <div style="padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--soft);">
+          <div class="small"><b class="mono">${o.orderId}</b> · ${statusTag(o.currentStatus)}</div>
+          <div class="small muted" style="margin-top:6px">Patient UID: <span class="mono">${o.patientUID}</span></div>
+          <div class="small muted">Assigned: ${o.assignedTo}</div>
+          <div class="small muted">Updated: ${fmt(o.updatedAt)}</div>
+          <div class="inline" style="margin-top:10px">
+            <button class="btn" onclick="openOrder('${o.orderId}')">Open Order</button>
+          </div>
+        </div>
+      `;
+      toast("Found.");
+    };
 
-      setStatus(o.orderId, selectedStatus, state.user.name, "Scan event");
-      $("scanResult").innerHTML = `Updated <b class="mono">${o.orderId}</b> to <b>${statusLabel(selectedStatus)}</b> · ${fmt(new Date().toISOString())}`;
+    $("btnReceive").onclick = () => {
+      if(!current){ toast("Lookup an order first."); return; }
+      setStatus(current.orderId, STATUS.RECEIVED_AT_LAB, state.user.name, state.user.role, "Received at lab");
       toast("Updated.");
     };
+    $("btnInProcess").onclick = () => {
+      if(!current){ toast("Lookup an order first."); return; }
+      setStatus(current.orderId, STATUS.IN_PROCESS, state.user.name, state.user.role, "In process");
+      toast("Updated.");
+    };
+    $("btnCompleted").onclick = () => {
+      if(!current){ toast("Lookup an order first."); return; }
+      setStatus(current.orderId, STATUS.COMPLETED, state.user.name, state.user.role, "Completed");
+      toast("Updated.");
+    };
+  }
 
-    const bulkApply = document.getElementById("btnBulkApply");
-    const bulkSample = document.getElementById("btnBulkSample");
+  /********************
+   * Lab Operations (Technician queue)
+   ********************/
+  function renderTechQueue(){
+    const host = $("pageTechQueue");
 
-    if(bulkApply && bulkSample){
-      bulkSample.onclick = () => {
-        document.getElementById("bulkCodes").value = orders.slice(0,3).map(o => o.barcode).join("\n");
-      };
+    $("toolbar").innerHTML = `
+      <button class="btn" onclick="navigate('orders')">Orders</button>
+      ${CAN.scanSearch(state.user.role) ? `<button class="btn" onclick="navigate('scan')">Scan / Search</button>` : ``}
+    `;
 
-      bulkApply.onclick = () => {
-        const txt = (document.getElementById("bulkCodes").value || "").trim();
-        if(!txt){ toast("No barcodes provided."); return; }
-        if(!selectedStatus){ toast("Select a scan action."); return; }
+    let list = [...orders];
 
-        const lines = txt.split("\n").map(x => x.trim()).filter(Boolean);
-        let ok = 0, bad = 0;
-
-        lines.forEach(code => {
-          const o = resolveOrder(code);
-          if(!o){ bad++; return; }
-          setStatus(o.orderId, selectedStatus, state.user.name, "Bulk scan event");
-          ok++;
-        });
-
-        document.getElementById("scanResult").textContent = `Bulk applied: ${ok} updated, ${bad} not found.`;
-        toast(`Bulk: ${ok} updated.`);
-      };
+    if(state.user.role === ROLES.TECH){
+      list = list.filter(o => o.assignedTo === state.user.name);
     }
-  }
 
-  /********************
-   * Dispatch
-   ********************/
-  function renderDispatch(){
-    const host = $("pageDispatch");
-
-    $("toolbar").innerHTML = `
-      <button class="btn" onclick="navigate('scan')">Scan</button>
-      <button class="btn" onclick="navigate('orders')">Orders</button>
-    `;
-
-    const extCandidates = orders.filter(o => o.externalRoute || [STATUS.IN_PROCESS, STATUS.RECEIVED_AT_LAB_1].includes(o.currentStatus));
-    const returns = orders.filter(o => o.currentStatus === STATUS.DISPATCHED_TO_EXTERNAL_LAB);
-    const prep = orders.filter(o => [STATUS.IN_PROCESS, STATUS.RETURNED_TO_CENTRE].includes(o.currentStatus));
-
-    host.innerHTML = `
-      <div class="card">
-        <div class="hd">
-          <h3>External Dispatch</h3>
-          <span class="pill">${extCandidates.length}</span>
-        </div>
-        <div class="bd">
-          ${bulkTable(extCandidates, "Dispatch External", STATUS.DISPATCHED_TO_EXTERNAL_LAB, "Dispatched to external lab")}
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="hd">
-          <h3>External Return</h3>
-          <span class="pill">${returns.length}</span>
-        </div>
-        <div class="bd">
-          ${bulkTable(returns, "Mark Returned", STATUS.RETURNED_TO_CENTRE, "Returned to centre")}
-        </div>
-      </div>
-
-      <div class="card" style="grid-column:1/-1">
-        <div class="hd">
-          <h3>Clinical Delivery Preparation</h3>
-          <span class="pill">${prep.length}</span>
-        </div>
-        <div class="bd">
-          ${bulkTable(prep, "Completed, Sent to Clinic", STATUS.COMPLETED_SENT_TO_CLINIC, "Completed and sent to clinic")}
-        </div>
-      </div>
-    `;
-  }
-
-  function bulkTable(list, actionLabel, nextStatus, note){
-    const id = `sel_${Math.random().toString(16).slice(2)}`;
-    const btnId = `btn_${id}`;
-    setTimeout(() => {
-      const btn = document.getElementById(btnId);
-      if(btn){
-        btn.onclick = () => {
-          const checks = [...document.querySelectorAll(`input[data-sel="${id}"]:checked`)];
-          if(checks.length === 0){ toast("Select at least 1 order."); return; }
-          checks.forEach(ch => setStatus(ch.value, nextStatus, state.user.name, note));
-          toast(`${checks.length} updated.`);
-          renderDispatch();
-        };
-      }
-    }, 0);
-
-    return `
-      <div class="inline" style="margin-bottom:10px">
-        <button class="btn primary" id="${btnId}">${actionLabel}</button>
-        <span class="muted small">Set status: <b>${statusLabel(nextStatus)}</b></span>
-      </div>
-      <table class="table">
-        <thead>
-          <tr>
-            <th></th>
-            <th>Order ID</th>
-            <th>Patient UID</th>
-            <th>Status</th>
-            <th>External</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          ${list.map(o => `
-            <tr>
-              <td><input type="checkbox" data-sel="${id}" value="${o.orderId}"></td>
-              <td class="mono">${o.orderId}</td>
-              <td class="mono">${o.patientUID}</td>
-              <td>${statusTag(o.currentStatus)}</td>
-              <td>${o.externalRoute ? "Yes" : "No"}</td>
-              <td><button class="btn" onclick="openOrder('${o.orderId}')">View</button></td>
-            </tr>
-          `).join("") || `<tr><td colspan="6" class="muted">No items.</td></tr>`}
-        </tbody>
-      </table>
-    `;
-  }
-
-  /********************
-   * Coordinator
-   ********************/
-  function renderCoordinator(){
-    const host = $("pageCoordinator");
-
-    $("toolbar").innerHTML = `
-      <button class="btn" onclick="navigate('orders')">Orders</button>
-      <button class="btn" onclick="navigate('dashboard')">Dashboard</button>
-    `;
-
-    const delivered = orders.filter(o => o.currentStatus === STATUS.DELIVERED_TO_CLINIC_COORDINATOR);
+    // Focus queue: submitted/received/in process
+    const queue = list.filter(o => [STATUS.SUBMITTED_TO_LAB, STATUS.RECEIVED_AT_LAB, STATUS.IN_PROCESS].includes(o.currentStatus));
 
     host.innerHTML = `
       <div class="card" style="grid-column:1/-1">
         <div class="hd">
-          <h3>Delivered Items</h3>
-          <span class="pill">${delivered.length}</span>
+          <h3>Work Queue</h3>
+          <span class="pill">${queue.length}</span>
         </div>
         <div class="bd">
           <table class="table">
@@ -1570,19 +1415,23 @@
               <tr>
                 <th>Order ID</th>
                 <th>Patient UID</th>
+                <th>Type</th>
                 <th>Status</th>
+                <th>Assigned</th>
                 <th></th>
               </tr>
             </thead>
             <tbody>
-              ${delivered.map(o => `
+              ${queue.map(o => `
                 <tr>
                   <td class="mono">${o.orderId}</td>
                   <td class="mono">${o.patientUID}</td>
+                  <td>${o.orderType}</td>
                   <td>${statusTag(o.currentStatus)}</td>
-                  <td><button class="btn primary" onclick="openOrder('${o.orderId}')">Assign Location</button></td>
+                  <td>${o.assignedTo}</td>
+                  <td><button class="btn" onclick="openOrder('${o.orderId}')">Update</button></td>
                 </tr>
-              `).join("") || `<tr><td colspan="4" class="muted">No delivered items.</td></tr>`}
+              `).join("") || `<tr><td colspan="6" class="muted">No items in queue.</td></tr>`}
             </tbody>
           </table>
         </div>
@@ -1591,52 +1440,211 @@
   }
 
   /********************
-   * Supervisor
+   * Lab Lead page: allocation + bottlenecks
    ********************/
-  function renderSupervisor(){
-    const host = $("pageSupervisor");
+  function renderLabLead(){
+    const host = $("pageLabLead");
 
     $("toolbar").innerHTML = `
-      <button class="btn" onclick="navigate('orders')">Orders</button>
-      <button class="btn" onclick="navigate('dashboard')">Dashboard</button>
+      <button class="btn" onclick="navigate('techQueue')">Lab Operations</button>
+      ${CAN.scanSearch(state.user.role) ? `<button class="btn" onclick="navigate('scan')">Scan / Search</button>` : ``}
     `;
 
-    const counts = countByStatus();
-    const rows = Object.values(STATUS).map(s => `
-      <tr>
-        <td>${statusLabel(s)}</td>
-        <td><b>${counts[s] || 0}</b></td>
-      </tr>
-    `).join("");
+    const techUsers = users.filter(u => u.role === ROLES.TECH).map(u => u.name);
+    const list = [...orders];
+
+    const unassigned = list.filter(o => !o.assignedTo);
+    const inQueue = list.filter(o => [STATUS.SUBMITTED_TO_LAB, STATUS.RECEIVED_AT_LAB, STATUS.IN_PROCESS].includes(o.currentStatus));
 
     host.innerHTML = `
       <div class="card">
         <div class="hd">
-          <h3>Status Distribution</h3>
-          <span class="pill">${orders.length}</span>
+          <h3>Allocation</h3>
+          <span class="pill">${inQueue.length}</span>
         </div>
         <div class="bd">
+          <div class="muted small">Assign cases to technicians.</div>
+          <div class="divider"></div>
+
           <table class="table">
-            <thead><tr><th>Status</th><th>Count</th></tr></thead>
-            <tbody>${rows}</tbody>
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Status</th>
+                <th>Current Assignee</th>
+                <th>Assign To</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${inQueue.map(o => `
+                <tr>
+                  <td class="mono">${o.orderId}</td>
+                  <td>${statusTag(o.currentStatus)}</td>
+                  <td>${o.assignedTo || "-"}</td>
+                  <td>
+                    <select data-assign="${o.orderId}">
+                      ${techUsers.map(n => `<option ${o.assignedTo===n?"selected":""}>${n}</option>`).join("")}
+                    </select>
+                  </td>
+                  <td><button class="btn" onclick="applyAssign('${o.orderId}')">Apply</button></td>
+                </tr>
+              `).join("") || `<tr><td colspan="5" class="muted">No items.</td></tr>`}
+            </tbody>
           </table>
         </div>
       </div>
 
       <div class="card">
         <div class="hd">
-          <h3>Turnaround Monitoring</h3>
-          <span class="pill"> </span>
+          <h3>Bottlenecks</h3>
+          <span class="pill">Status view</span>
+        </div>
+        <div class="bd" id="bottleneckBox"></div>
+      </div>
+    `;
+
+    renderBottlenecks();
+  }
+
+  function applyAssign(orderId){
+    const sel = document.querySelector(`select[data-assign="${orderId}"]`);
+    if(!sel) return;
+    const o = orders.find(x => x.orderId === orderId);
+    if(!o) return;
+    o.assignedTo = sel.value;
+    o.updatedAt = nowISO();
+    o.history.push({ status: o.currentStatus, by: state.user.name, role: state.user.role, at: nowISO(), note: `Assigned to ${o.assignedTo}` });
+    toast("Assigned.");
+    renderLabLead();
+  }
+
+  function renderBottlenecks(){
+    const box = document.getElementById("bottleneckBox");
+    if(!box) return;
+
+    const counts = countByStatus(orders);
+    const rows = [STATUS.SUBMITTED_TO_LAB, STATUS.RECEIVED_AT_LAB, STATUS.IN_PROCESS, STATUS.COMPLETED].map(s => `
+      <tr>
+        <td>${statusLabel(s)}</td>
+        <td><b>${counts[s] || 0}</b></td>
+      </tr>
+    `).join("");
+
+    box.innerHTML = `
+      <table class="table">
+        <thead><tr><th>Status</th><th>Count</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+  }
+
+  /********************
+   * Verifier: invoice workflow (Tier 2)
+   ********************/
+  function renderVerifier(){
+    const host = $("pageVerifier");
+
+    $("toolbar").innerHTML = `
+      <button class="btn" onclick="navigate('orders')">Orders</button>
+      <button class="btn" onclick="navigate('dashboard')">Dashboard</button>
+    `;
+
+    const list = [...orders];
+
+    host.innerHTML = `
+      <div class="card" style="grid-column:1/-1">
+        <div class="hd">
+          <h3>Invoices</h3>
+          <span class="pill">${list.length}</span>
         </div>
         <div class="bd">
-          <div class="muted small">Filters and SLA thresholds can be configured by administrator.</div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Status</th>
+                <th>Invoice</th>
+                <th>Invoice Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map(o => {
+                const inv = o.invoice;
+                const invTxt = inv ? `<span class="mono">${escapeHTML(inv.invoiceNo)}</span> · SGD ${escapeHTML(inv.amount)}` : `<span class="muted">-</span>`;
+                const invSt = inv ? statusTag(inv.status) : `<span class="muted">-</span>`;
+                return `
+                  <tr>
+                    <td class="mono">${o.orderId}</td>
+                    <td>${statusTag(o.currentStatus)}</td>
+                    <td>${invTxt}</td>
+                    <td>${invSt}</td>
+                    <td><button class="btn primary" onclick="openOrder('${o.orderId}')">Open</button></td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
         </div>
       </div>
     `;
   }
 
+  function ensureInvoice(o){
+    if(!o.invoice){
+      o.invoice = {
+        invoiceNo: "",
+        amount: "",
+        uploadedAt: null,
+        uploadedBy: null,
+        status: STATUS.INVOICE_UPLOADED,
+        note: ""
+      };
+    }
+  }
+
+  function uploadInvoiceFromDetail(orderId){
+    const o = orders.find(x => x.orderId === orderId);
+    if(!o) return;
+
+    const invoiceNo = (document.getElementById("invNo")?.value || "").trim();
+    const amount = (document.getElementById("invAmt")?.value || "").trim();
+
+    if(!invoiceNo || !amount){ toast("Invoice no. and amount required."); return; }
+
+    ensureInvoice(o);
+    o.invoice.invoiceNo = invoiceNo;
+    o.invoice.amount = amount;
+    o.invoice.uploadedAt = nowISO();
+    o.invoice.uploadedBy = state.user.name;
+    o.invoice.status = STATUS.INVOICE_UPLOADED;
+    o.updatedAt = nowISO();
+
+    setStatus(orderId, STATUS.INVOICE_UPLOADED, state.user.name, state.user.role, `Invoice uploaded: ${invoiceNo}`);
+    toast("Invoice uploaded.");
+  }
+
+  function verifyInvoiceFromDetail(orderId){
+    const o = orders.find(x => x.orderId === orderId);
+    if(!o || !o.invoice){ toast("Upload invoice first."); return; }
+    o.invoice.status = STATUS.INVOICE_VERIFIED;
+    o.updatedAt = nowISO();
+    setStatus(orderId, STATUS.INVOICE_VERIFIED, state.user.name, state.user.role, "Invoice verified");
+    toast("Verified.");
+  }
+
+  function flagInvoiceFromDetail(orderId){
+    const o = orders.find(x => x.orderId === orderId);
+    if(!o || !o.invoice){ toast("Upload invoice first."); return; }
+    o.invoice.status = STATUS.INVOICE_FLAGGED;
+    o.updatedAt = nowISO();
+    setStatus(orderId, STATUS.INVOICE_FLAGGED, state.user.name, state.user.role, "Invoice flagged");
+    toast("Flagged.");
+  }
+
   /********************
-   * Admin
+   * Admin: users + audit
    ********************/
   function renderAdmin(){
     const host = $("pageAdmin");
@@ -1656,13 +1664,14 @@
 
     const audit = orders.flatMap(o => o.history.map(h => ({ orderId:o.orderId, ...h })))
       .sort((a,b)=> new Date(b.at) - new Date(a.at))
-      .slice(0, 24);
+      .slice(0, 30);
 
     const auditRows = audit.map(a => `
       <tr>
         <td class="mono">${a.orderId}</td>
         <td>${statusLabel(a.status)}</td>
         <td>${a.by}</td>
+        <td>${a.role}</td>
         <td>${fmt(a.at)}</td>
         <td class="muted">${escapeHTML(a.note || "")}</td>
       </tr>
@@ -1694,11 +1703,12 @@
                 <th>Order</th>
                 <th>Status</th>
                 <th>User</th>
+                <th>Role</th>
                 <th>Time</th>
                 <th>Note</th>
               </tr>
             </thead>
-            <tbody>${auditRows || `<tr><td colspan="5" class="muted">No entries.</td></tr>`}</tbody>
+            <tbody>${auditRows || `<tr><td colspan="6" class="muted">No entries.</td></tr>`}</tbody>
           </table>
         </div>
       </div>
