@@ -1,0 +1,1714 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NDCS LMS</title>
+
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --panel:#ffffff;
+      --muted:#6b7280;
+      --text:#0f172a;
+      --line:#e5e7eb;
+      --soft:#f8fafc;
+      --soft2:#f1f5f9;
+
+      --ok:#16a34a;
+      --warn:#d97706;
+      --bad:#dc2626;
+      --brand:#0ea5e9;
+      --brand2:#0284c7;
+
+      --shadow: 0 10px 25px rgba(2, 8, 23, 0.08);
+      --radius: 14px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color:var(--text);
+      background: var(--bg);
+    }
+
+    .hidden{display:none !important}
+
+    .app{
+      min-height:100vh;
+      display:grid;
+      grid-template-columns: 280px 1fr;
+    }
+
+    .sidebar{
+      border-right:1px solid var(--line);
+      background: #fff;
+      position:sticky;
+      top:0;
+      height:100vh;
+      padding:18px 14px;
+    }
+
+    .brand{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 10px 14px;
+      border-bottom:1px solid var(--line);
+      margin-bottom:12px;
+    }
+
+    .logo{
+      width:36px;
+      height:36px;
+      border-radius:10px;
+      background:#fff;
+      border:1px solid var(--line);
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      box-shadow: 0 1px 0 rgba(2,8,23,.02);
+    }
+    .logo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .brand h1{font-size:14px; margin:0; font-weight:700; letter-spacing:.2px}
+    .brand p{margin:2px 0 0; font-size:12px; color:var(--muted)}
+
+    .menu{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      padding:10px;
+    }
+    .menu button{
+      all:unset;
+      cursor:pointer;
+      padding:10px 10px;
+      border-radius:12px;
+      border:1px solid transparent;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      color:var(--text);
+    }
+    .menu button:hover{background:var(--soft)}
+    .menu button.active{
+      background: rgba(14,165,233,.10);
+      border-color: rgba(14,165,233,.22);
+    }
+
+    .pill{
+      font-size:11px;
+      padding:2px 8px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      color:var(--muted);
+      background: #fff;
+    }
+
+    .sidebar-footer{
+      position:absolute;
+      bottom:14px;
+      left:14px;
+      right:14px;
+      border-top:1px solid var(--line);
+      padding-top:12px;
+    }
+    .who{
+      display:flex; gap:10px; align-items:center;
+      padding:10px;
+      border-radius:12px;
+      background: var(--soft);
+      border:1px solid var(--line);
+    }
+    .avatar{
+      width:34px; height:34px; border-radius:999px;
+      background: linear-gradient(135deg, #94a3b8, #e2e8f0);
+      border:1px solid var(--line);
+    }
+    .who .name{font-weight:700; font-size:13px}
+    .who .role{font-size:12px; color:var(--muted); margin-top:2px}
+    .logout{
+      width:100%;
+      margin-top:10px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:#fff;
+      padding:10px 12px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .logout:hover{background:var(--soft)}
+
+    .main{padding:22px 24px 40px;}
+    .topbar{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:18px;
+    }
+    .title h2{margin:0; font-size:18px; letter-spacing:.2px}
+    .title p{margin:6px 0 0; color:var(--muted); font-size:13px}
+    .toolbar{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+
+    .btn{
+      border:1px solid var(--line);
+      background:#fff;
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:13px;
+    }
+    .btn.primary{
+      background: linear-gradient(180deg, var(--brand), var(--brand2));
+      border-color: rgba(2,132,199,.4);
+      color:#fff;
+    }
+    .btn:hover{background:var(--soft)}
+    .btn.primary:hover{filter:brightness(.98)}
+
+    .input, select, textarea{
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:10px 12px;
+      font-size:13px;
+      background:#fff;
+      color:var(--text);
+      outline:none;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+    textarea{resize:vertical}
+    .input:focus, select:focus, textarea:focus{
+      border-color: rgba(14,165,233,.5);
+      box-shadow: 0 0 0 4px rgba(14,165,233,.12);
+    }
+
+    .grid{display:grid; grid-template-columns:1fr; gap:14px;}
+    @media(min-width:1100px){ .grid.two{grid-template-columns: 1.25fr .75fr;} }
+
+    .card{
+      background: var(--panel);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 1px 0 rgba(2,8,23,.02);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:14px 14px 12px;
+      border-bottom:1px solid var(--line);
+      background:#ffffff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .card .hd h3{margin:0; font-size:14px}
+    .card .bd{padding:14px}
+
+    .muted{color:var(--muted)}
+    .small{font-size:12px}
+    .divider{height:1px; background:var(--line); margin:12px 0}
+
+    .row{display:grid; grid-template-columns: 1fr 1fr; gap:10px;}
+    @media(max-width:900px){
+      .app{grid-template-columns:1fr}
+      .sidebar{position:relative; height:auto}
+      .sidebar-footer{position:relative}
+      .row{grid-template-columns:1fr}
+    }
+
+    .table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:14px;
+    }
+    .table th,.table td{
+      padding:10px 10px;
+      font-size:12.5px;
+      border-bottom:1px solid var(--line);
+      text-align:left;
+      vertical-align:top;
+      background:#fff;
+    }
+    .table th{
+      background: var(--soft2);
+      color:#334155;
+      font-weight:700;
+      font-size:12px;
+    }
+    .table tr:last-child td{border-bottom:none}
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:3px 10px;
+      font-size:11px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#fff;
+      white-space:nowrap;
+    }
+    .dot{width:7px; height:7px; border-radius:999px; background:#94a3b8}
+    .tag.ok .dot{background:var(--ok)}
+    .tag.warn .dot{background:var(--warn)}
+    .tag.bad .dot{background:var(--bad)}
+    .tag.info .dot{background:var(--brand)}
+
+    .inline{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+    .right{display:flex; gap:8px; align-items:center}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
+
+    .toast{
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all .18s ease;
+      max-width: 360px;
+      z-index: 999;
+    }
+    .toast.show{opacity:1; transform:translateY(0);}
+
+    /* Login */
+    .login-wrap{min-height:100vh; display:grid; place-items:center; padding:24px; background:#fff;}
+    .login{
+      width:min(520px, 100%);
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .login .top{
+      padding:18px 18px 14px;
+      border-bottom:1px solid var(--line);
+      background:#fff;
+    }
+    .login .top h2{margin:0; font-size:16px}
+    .login .top p{margin:6px 0 0; color:var(--muted); font-size:13px}
+    .login .body{padding:18px}
+    .login .actions{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap}
+    .role-grid{display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:12px;}
+    .role-card{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:10px 12px;
+      background: var(--soft);
+      cursor:pointer;
+    }
+    .role-card:hover{background:#fff}
+    .role-card .r{font-weight:800; font-size:13px}
+    .role-card .d{font-size:12px; color:var(--muted); margin-top:4px; line-height:1.35}
+
+    /* Scan actions */
+    .scan-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    @media(max-width: 500px){ .scan-grid{grid-template-columns:1fr;} }
+    .scan-action{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:14px;
+      padding:12px;
+      cursor:pointer;
+      text-align:left;
+    }
+    .scan-action:hover{background:var(--soft)}
+    .scan-action .t{font-weight:800; font-size:13px}
+    .scan-action .s{margin-top:4px; color:var(--muted); font-size:12px; line-height:1.35}
+  </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="login-wrap">
+  <div class="login">
+    <div class="top">
+      <div class="inline">
+        <div class="logo" aria-hidden="true">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlLqxdkVozbMdN56DMqAXK2Gdt6xTwNBzCjA&s"
+            alt="NDCS"
+            referrerpolicy="no-referrer"
+            onerror="this.style.display='none'; this.parentElement.style.background='#fff';"
+          />
+        </div>
+        <div>
+          <h2>NDCS LMS</h2>
+          <p>Sign in to continue.</p>
+        </div>
+      </div>
+    </div>
+    <div class="body">
+      <div class="row">
+        <div>
+          <label class="small muted">Username</label>
+          <input id="loginUser" class="input" style="width:100%" placeholder="e.g. nurse01" />
+        </div>
+        <div>
+          <label class="small muted">Password</label>
+          <input id="loginPass" type="password" class="input" style="width:100%" placeholder="••••••••" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="btnLogin">Login</button>
+        <button class="btn" id="btnSelectRole">Select Role</button>
+      </div>
+
+      <div id="rolePicker" class="hidden">
+        <div class="divider"></div>
+        <div class="role-grid" id="rolePick"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlLqxdkVozbMdN56DMqAXK2Gdt6xTwNBzCjA&s"
+          alt="NDCS"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none';"
+        />
+      </div>
+      <div>
+        <h1>NDCS LMS</h1>
+        <p>Laboratory Order Tracking</p>
+      </div>
+    </div>
+
+    <nav class="menu" id="menu"></nav>
+
+    <div class="sidebar-footer">
+      <div class="who">
+        <div class="avatar" aria-hidden="true"></div>
+        <div>
+          <div class="name" id="whoName">User</div>
+          <div class="role" id="whoRole">Role</div>
+        </div>
+        <span class="pill">Online</span>
+      </div>
+      <button class="logout" id="btnLogout">Logout</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="title">
+        <h2 id="pageTitle">Dashboard</h2>
+        <p id="pageSubtitle">Overview</p>
+      </div>
+      <div class="toolbar" id="toolbar"></div>
+    </div>
+
+    <!-- PAGES -->
+    <section id="pageDashboard" class="grid two"></section>
+    <section id="pageOrders" class="grid hidden"></section>
+    <section id="pageCreateOrder" class="grid two hidden"></section>
+    <section id="pageOrderDetails" class="grid two hidden"></section>
+
+    <!-- Split Scan Pages -->
+    <section id="pageScanHA" class="grid two hidden"></section>
+    <section id="pageScanTech" class="grid two hidden"></section>
+    <section id="pageScanDispatch" class="grid two hidden"></section>
+
+    <section id="pageDispatch" class="grid two hidden"></section>
+    <section id="pageCoordinator" class="grid two hidden"></section>
+    <section id="pageSupervisor" class="grid two hidden"></section>
+    <section id="pageAdmin" class="grid two hidden"></section>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  /********************
+   * Roles & Status
+   ********************/
+  const ROLES = {
+    NURSE: "Nurse",
+    HA: "Health Attendant",
+    TECH: "Dental Technician",
+    LAB: "Lab Staff",
+    DISPATCH: "Dispatch Staff",
+    COORD: "Clinical Coordinator",
+    SUP: "Supervisor",
+    ADMIN: "Administrator",
+  };
+
+  const STATUS = {
+    ORDER_CREATED: "ORDER_CREATED",
+    BARCODE_PRINTED: "BARCODE_PRINTED",
+    PICKED_UP_FROM_DECOM_L11: "PICKED_UP_FROM_DECOM_L11",
+    RECEIVED_AT_LAB_1: "RECEIVED_AT_LAB_1",
+    IN_PROCESS: "IN_PROCESS",
+    DISPATCHED_TO_EXTERNAL_LAB: "DISPATCHED_TO_EXTERNAL_LAB",
+    RETURNED_TO_CENTRE: "RETURNED_TO_CENTRE",
+    COMPLETED_SENT_TO_CLINIC: "COMPLETED_SENT_TO_CLINIC",
+    PICKED_UP_FROM_LAB_1: "PICKED_UP_FROM_LAB_1",
+    DELIVERED_TO_CLINIC_COORDINATOR: "DELIVERED_TO_CLINIC_COORDINATOR",
+    FINAL_LOCATION_ASSIGNED: "FINAL_LOCATION_ASSIGNED",
+  };
+
+  // Role-specific scan actions (split screens)
+  const HA_SCAN_ACTIONS = [
+    { key:"DECOM_PICKUP", title:"Decom Pickup (L11)", status: STATUS.PICKED_UP_FROM_DECOM_L11, hint:"Scan when picking up from Decontamination L11." },
+    { key:"LAB_PICKUP", title:"Lab Pickup (Trolley)", status: STATUS.PICKED_UP_FROM_LAB_1, hint:"Scan when picking up from Lab trolley area." },
+    { key:"CLINIC_DROPOFF", title:"Clinic Drop-off (Coordinator)", status: STATUS.DELIVERED_TO_CLINIC_COORDINATOR, hint:"Scan at clinic coordinator table." },
+  ];
+  const TECH_SCAN_ACTIONS = [
+    { key:"LAB_RECEIVE", title:"Lab Receiving Acknowledgement (L15)", status: STATUS.RECEIVED_AT_LAB_1, hint:"Scan acknowledges receipt at Lab Receiving." },
+  ];
+  const DISPATCH_SCAN_ACTIONS = [
+    { key:"EXT_DISPATCH", title:"External Dispatch", status: STATUS.DISPATCHED_TO_EXTERNAL_LAB, hint:"Scan when routing to external lab (bulk supported)." },
+    { key:"EXT_RETURN", title:"External Return", status: STATUS.RETURNED_TO_CENTRE, hint:"Scan when items returned to centre (bulk supported)." },
+  ];
+
+  /********************
+   * Permissions (simplified)
+   ********************/
+  const CAN = {
+    createOrder: (role) => role === ROLES.NURSE,
+    scan: (role) => [ROLES.HA, ROLES.TECH, ROLES.DISPATCH].includes(role),
+    updateInProcess: (role) => [ROLES.TECH, ROLES.LAB].includes(role),
+    dispatchExternal: (role) => role === ROLES.DISPATCH,
+    returnExternal: (role) => role === ROLES.DISPATCH,
+    markCompletedSentToClinic: (role) => role === ROLES.DISPATCH,
+    assignFinalLocation: (role) => role === ROLES.COORD,
+    adminOverride: (role) => role === ROLES.ADMIN,
+  };
+
+  /********************
+   * Users (placeholder)
+   ********************/
+  const users = [
+    { name: "Nurse 01", role: ROLES.NURSE },
+    { name: "HA 01", role: ROLES.HA },
+    { name: "Tech 01", role: ROLES.TECH },
+    { name: "LabStaff 01", role: ROLES.LAB },
+    { name: "Dispatch 01", role: ROLES.DISPATCH },
+    { name: "Coordinator 01", role: ROLES.COORD },
+    { name: "Supervisor 01", role: ROLES.SUP },
+    { name: "Admin 01", role: ROLES.ADMIN },
+  ];
+
+  /********************
+   * Orders (placeholder)
+   ********************/
+  function mkOrder(orderId, patientUID, orderType, createdBy, status, externalRoute){
+    const barcode = `BC-${orderId}`;
+    const now = new Date().toISOString();
+    return {
+      orderId,
+      patientUID,
+      orderType,
+      barcode,
+      createdBy,
+      assignedTo: externalRoute ? "Dispatch Staff" : "Tech 01",
+      externalRoute,
+      currentStatus: status,
+      finalLocation: "",
+      createdAt: now,
+      updatedAt: now,
+      history: [{ status, by: createdBy, at: now, note: "Created" }],
+      notes: []
+    };
+  }
+
+  let orders = [
+    mkOrder("NDCS-000128", "UID-89563425", "Crown", "Nurse 01", STATUS.ORDER_CREATED, true),
+    mkOrder("NDCS-000129", "UID-90550151", "Bridge", "Nurse 01", STATUS.IN_PROCESS, false),
+    mkOrder("NDCS-000130", "UID-77771234", "Denture", "Nurse 01", STATUS.DELIVERED_TO_CLINIC_COORDINATOR, false),
+  ];
+
+  /********************
+   * App State
+   ********************/
+  const state = { user:null, activeMenuId:"dashboard", selectedOrderId:null };
+
+  /********************
+   * DOM helpers
+   ********************/
+  const $ = (id) => document.getElementById(id);
+  const toast = (msg) => {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(()=>t.classList.remove("show"), 2200);
+  };
+  function fmt(ts){ return new Date(ts).toLocaleString(); }
+  function statusLabel(s){ return s.replaceAll("_"," "); }
+  function escapeHTML(str){
+    return String(str)
+      .replaceAll("&","&amp;")
+      .replaceAll("<","&lt;")
+      .replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;")
+      .replaceAll("'","&#039;");
+  }
+  function statusTag(s){
+    const map = {};
+    map[STATUS.ORDER_CREATED] = {cls:"info", txt:"Order Created"};
+    map[STATUS.BARCODE_PRINTED] = {cls:"info", txt:"Barcode Printed"};
+    map[STATUS.PICKED_UP_FROM_DECOM_L11] = {cls:"info", txt:"Picked up (Decom L11)"};
+    map[STATUS.RECEIVED_AT_LAB_1] = {cls:"info", txt:"Received at Lab 1"};
+    map[STATUS.IN_PROCESS] = {cls:"warn", txt:"In Process"};
+    map[STATUS.DISPATCHED_TO_EXTERNAL_LAB] = {cls:"warn", txt:"Dispatched External"};
+    map[STATUS.RETURNED_TO_CENTRE] = {cls:"info", txt:"Returned to Centre"};
+    map[STATUS.COMPLETED_SENT_TO_CLINIC] = {cls:"ok", txt:"Completed / Sent to Clinic"};
+    map[STATUS.PICKED_UP_FROM_LAB_1] = {cls:"info", txt:"Picked up from Lab"};
+    map[STATUS.DELIVERED_TO_CLINIC_COORDINATOR] = {cls:"ok", txt:"Delivered to Coordinator"};
+    map[STATUS.FINAL_LOCATION_ASSIGNED] = {cls:"ok", txt:"Final Location Assigned"};
+    const v = map[s] || {cls:"info", txt: statusLabel(s)};
+    return `<span class="tag ${v.cls}"><span class="dot"></span>${v.txt}</span>`;
+  }
+
+  /********************
+   * Menu
+   ********************/
+  const MENU_DEFS = [
+    { id:"dashboard", label:"Dashboard", roles:Object.values(ROLES) },
+    { id:"orders", label:"Orders", roles:Object.values(ROLES) },
+    { id:"create", label:"Create Order", roles:[ROLES.NURSE] },
+    { id:"scan", label:"Scan", roles:[ROLES.HA, ROLES.TECH, ROLES.DISPATCH] },
+    { id:"dispatch", label:"Dispatch", roles:[ROLES.DISPATCH] },
+    { id:"coordinator", label:"Coordinator", roles:[ROLES.COORD] },
+    { id:"supervisor", label:"Supervisor", roles:[ROLES.SUP] },
+    { id:"admin", label:"Admin", roles:[ROLES.ADMIN] },
+  ];
+
+  /********************
+   * Login
+   ********************/
+  $("btnSelectRole").addEventListener("click", () => {
+    $("rolePicker").classList.toggle("hidden");
+    renderRolePick();
+  });
+
+  $("btnLogin").addEventListener("click", () => {
+    // Placeholder login
+    toast("Select Role to sign in.");
+  });
+
+  $("btnLogout").addEventListener("click", () => {
+    state.user=null; state.activeMenuId="dashboard"; state.selectedOrderId=null;
+    $("app").classList.add("hidden");
+    $("loginPage").classList.remove("hidden");
+  });
+
+  function renderRolePick(){
+    const wrap = $("rolePick");
+    wrap.innerHTML = "";
+    users.forEach(u => {
+      const div = document.createElement("div");
+      div.className = "role-card";
+      div.innerHTML = `<div class="r">${u.role}</div><div class="d">Sign in as <b>${u.name}</b></div>`;
+      div.addEventListener("click", () => signIn(u));
+      wrap.appendChild(div);
+    });
+  }
+
+  function signIn(user){
+    state.user = user;
+    $("loginPage").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    $("whoName").textContent = user.name;
+    $("whoRole").textContent = user.role;
+    buildMenu();
+    navigate("dashboard");
+  }
+
+  /********************
+   * Navigation
+   ********************/
+  function buildMenu(){
+    const menu = $("menu");
+    menu.innerHTML = "";
+    MENU_DEFS.filter(m => m.roles.includes(state.user.role)).forEach(m => {
+      const btn = document.createElement("button");
+      btn.dataset.menuId = m.id;
+      btn.innerHTML = `<span>${m.label}</span><span class="pill"> </span>`;
+      btn.addEventListener("click", () => navigate(m.id));
+      menu.appendChild(btn);
+    });
+    setActiveMenu();
+  }
+  function setActiveMenu(){
+    [...$("menu").querySelectorAll("button")].forEach(b => {
+      b.classList.toggle("active", b.dataset.menuId === state.activeMenuId);
+    });
+  }
+
+  function hideAllPages(){
+    [
+      "pageDashboard","pageOrders","pageCreateOrder","pageOrderDetails",
+      "pageScanHA","pageScanTech","pageScanDispatch",
+      "pageDispatch","pageCoordinator","pageSupervisor","pageAdmin"
+    ].forEach(p => $(p).classList.add("hidden"));
+  }
+
+  function navigate(menuId){
+    state.activeMenuId = menuId;
+    setActiveMenu();
+    $("toolbar").innerHTML = "";
+
+    if(menuId === "dashboard"){
+      $("pageTitle").textContent = "Dashboard";
+      $("pageSubtitle").textContent = "Overview";
+      hideAllPages(); $("pageDashboard").classList.remove("hidden");
+      renderDashboard(); return;
+    }
+
+    if(menuId === "orders"){
+      $("pageTitle").textContent = "Orders";
+      $("pageSubtitle").textContent = "Search, filter, and manage orders";
+      hideAllPages(); $("pageOrders").classList.remove("hidden");
+      renderOrders(); return;
+    }
+
+    if(menuId === "create"){
+      $("pageTitle").textContent = "Create Order";
+      $("pageSubtitle").textContent = "Create a new laboratory order";
+      hideAllPages(); $("pageCreateOrder").classList.remove("hidden");
+      renderCreateOrder(); return;
+    }
+
+    if(menuId === "scan"){
+      hideAllPages();
+      if(state.user.role === ROLES.HA){
+        $("pageTitle").textContent = "Scan";
+        $("pageSubtitle").textContent = "Health Attendant";
+        $("pageScanHA").classList.remove("hidden");
+        renderScanRole("HA");
+        return;
+      }
+      if(state.user.role === ROLES.TECH){
+        $("pageTitle").textContent = "Scan";
+        $("pageSubtitle").textContent = "Dental Technician";
+        $("pageScanTech").classList.remove("hidden");
+        renderScanRole("TECH");
+        return;
+      }
+      if(state.user.role === ROLES.DISPATCH){
+        $("pageTitle").textContent = "Scan";
+        $("pageSubtitle").textContent = "Dispatch Staff";
+        $("pageScanDispatch").classList.remove("hidden");
+        renderScanRole("DISPATCH");
+        return;
+      }
+      return;
+    }
+
+    if(menuId === "dispatch"){
+      $("pageTitle").textContent = "Dispatch";
+      $("pageSubtitle").textContent = "External routing and delivery preparation";
+      hideAllPages(); $("pageDispatch").classList.remove("hidden");
+      renderDispatch(); return;
+    }
+
+    if(menuId === "coordinator"){
+      $("pageTitle").textContent = "Coordinator";
+      $("pageSubtitle").textContent = "Final location assignment";
+      hideAllPages(); $("pageCoordinator").classList.remove("hidden");
+      renderCoordinator(); return;
+    }
+
+    if(menuId === "supervisor"){
+      $("pageTitle").textContent = "Supervisor";
+      $("pageSubtitle").textContent = "Performance and turnaround monitoring";
+      hideAllPages(); $("pageSupervisor").classList.remove("hidden");
+      renderSupervisor(); return;
+    }
+
+    if(menuId === "admin"){
+      $("pageTitle").textContent = "Admin";
+      $("pageSubtitle").textContent = "Users and audit logs";
+      hideAllPages(); $("pageAdmin").classList.remove("hidden");
+      renderAdmin(); return;
+    }
+  }
+
+  /********************
+   * Dashboard
+   ********************/
+  function countByStatus(){
+    const m = {};
+    orders.forEach(o => m[o.currentStatus] = (m[o.currentStatus] || 0) + 1);
+    return m;
+  }
+
+  function renderDashboard(){
+    const host = $("pageDashboard");
+    const counts = countByStatus();
+
+    host.innerHTML = `
+      <div class="card">
+        <div class="hd">
+          <h3>Order Summary</h3>
+          <span class="pill">${orders.length} total</span>
+        </div>
+        <div class="bd">
+          <div class="row">
+            <div>
+              <div class="muted small">In Process</div>
+              <div style="font-weight:800; font-size:20px; margin-top:4px">${counts[STATUS.IN_PROCESS] || 0}</div>
+            </div>
+            <div>
+              <div class="muted small">Delivered to Coordinator</div>
+              <div style="font-weight:800; font-size:20px; margin-top:4px">${counts[STATUS.DELIVERED_TO_CLINIC_COORDINATOR] || 0}</div>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="muted small">Latest Updates</div>
+          <div style="margin-top:8px">
+            ${renderRecentUpdates()}
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hd">
+          <h3>Worklist</h3>
+          <button class="btn" onclick="navigate('orders')">Open Orders</button>
+        </div>
+        <div class="bd">
+          ${renderWorklistHTML()}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderRecentUpdates(){
+    const audit = orders.flatMap(o => o.history.map(h => ({ orderId:o.orderId, ...h })))
+      .sort((a,b)=> new Date(b.at) - new Date(a.at))
+      .slice(0, 6);
+
+    const rows = audit.map(a => `
+      <div style="padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--soft); margin-top:8px">
+        <div class="small"><b class="mono">${a.orderId}</b> · ${statusLabel(a.status)}</div>
+        <div class="small muted" style="margin-top:4px">${a.by} · ${fmt(a.at)}</div>
+      </div>
+    `).join("");
+
+    return rows || `<div class="small muted">No recent updates.</div>`;
+  }
+
+  function renderWorklistHTML(){
+    const role = state.user.role;
+    let list = orders;
+
+    if(role === ROLES.TECH) list = orders.filter(o => o.assignedTo === "Tech 01");
+    if(role === ROLES.DISPATCH) list = orders.filter(o => o.externalRoute);
+    if(role === ROLES.COORD) list = orders.filter(o => o.currentStatus === STATUS.DELIVERED_TO_CLINIC_COORDINATOR);
+    if(role === ROLES.HA) list = orders.filter(o => [STATUS.ORDER_CREATED, STATUS.COMPLETED_SENT_TO_CLINIC].includes(o.currentStatus));
+
+    const rows = list.slice(0, 6).map(o => `
+      <tr>
+        <td class="mono">${o.orderId}</td>
+        <td class="mono">${o.patientUID}</td>
+        <td>${statusTag(o.currentStatus)}</td>
+        <td>${o.assignedTo}</td>
+        <td><button class="btn" onclick="openOrder('${o.orderId}')">View</button></td>
+      </tr>
+    `).join("");
+
+    return `
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Patient UID</th>
+            <th>Status</th>
+            <th>Assigned</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows || `<tr><td colspan="5" class="muted">No items available.</td></tr>`}
+        </tbody>
+      </table>
+    `;
+  }
+
+  /********************
+   * Orders list
+   ********************/
+  function renderOrders(){
+    const host = $("pageOrders");
+
+    $("toolbar").innerHTML = `
+      <input id="q" class="input" placeholder="Search Order ID / Patient UID / Barcode" style="min-width:320px"/>
+      <select id="statusFilter">
+        <option value="">All Status</option>
+        ${Object.values(STATUS).map(s => `<option value="${s}">${statusLabel(s)}</option>`).join("")}
+      </select>
+      <button class="btn" id="btnSearch">Search</button>
+      ${CAN.createOrder(state.user.role) ? `<button class="btn primary" onclick="navigate('create')">Create Order</button>` : ``}
+      ${CAN.scan(state.user.role) ? `<button class="btn" onclick="navigate('scan')">Scan</button>` : ``}
+    `;
+
+    const qEl = $("q");
+    const sEl = $("statusFilter");
+    $("btnSearch").onclick = () => draw();
+
+    function roleFilter(list){
+      const role = state.user.role;
+      if(role === ROLES.TECH) return list.filter(o => o.assignedTo === "Tech 01");
+      if(role === ROLES.DISPATCH) return list.filter(o => o.externalRoute || [STATUS.DISPATCHED_TO_EXTERNAL_LAB, STATUS.RETURNED_TO_CENTRE].includes(o.currentStatus));
+      if(role === ROLES.COORD) return list.filter(o => [STATUS.DELIVERED_TO_CLINIC_COORDINATOR, STATUS.FINAL_LOCATION_ASSIGNED].includes(o.currentStatus));
+      return list;
+    }
+
+    function draw(){
+      const q = (qEl.value || "").trim().toLowerCase();
+      const sf = sEl.value;
+
+      let list = roleFilter([...orders]);
+
+      if(q){
+        list = list.filter(o =>
+          o.orderId.toLowerCase().includes(q) ||
+          o.patientUID.toLowerCase().includes(q) ||
+          o.barcode.toLowerCase().includes(q)
+        );
+      }
+      if(sf) list = list.filter(o => o.currentStatus === sf);
+
+      host.innerHTML = `
+        <div class="card">
+          <div class="hd">
+            <h3>Order List</h3>
+            <span class="pill">${list.length} shown</span>
+          </div>
+          <div class="bd">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Patient UID</th>
+                  <th>Order Type</th>
+                  <th>Status</th>
+                  <th>Barcode</th>
+                  <th>Assigned</th>
+                  <th>Updated</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map(o => `
+                  <tr>
+                    <td class="mono">${o.orderId}</td>
+                    <td class="mono">${o.patientUID}</td>
+                    <td>${o.orderType}</td>
+                    <td>${statusTag(o.currentStatus)}</td>
+                    <td class="mono">${o.barcode}</td>
+                    <td>${o.assignedTo}</td>
+                    <td>${fmt(o.updatedAt)}</td>
+                    <td><button class="btn" onclick="openOrder('${o.orderId}')">View</button></td>
+                  </tr>
+                `).join("") || `<tr><td colspan="8" class="muted">No matching orders.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    draw();
+  }
+
+  /********************
+   * Create order
+   ********************/
+  function renderCreateOrder(){
+    const host = $("pageCreateOrder");
+    host.innerHTML = `
+      <div class="card">
+        <div class="hd">
+          <h3>Create New Order</h3>
+          <span class="pill">Nurse</span>
+        </div>
+        <div class="bd">
+          <div class="row">
+            <div>
+              <label class="small muted">Patient UID</label>
+              <input id="co_uid" class="input" style="width:100%" placeholder="e.g. UID-12345678"/>
+            </div>
+            <div>
+              <label class="small muted">Order Type</label>
+              <select id="co_type" style="width:100%">
+                <option>Crown</option>
+                <option>Bridge</option>
+                <option>Denture</option>
+                <option>Implant</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:10px">
+            <label class="small muted">Notes</label>
+            <input id="co_note" class="input" style="width:100%" placeholder="Optional notes"/>
+          </div>
+          <div class="inline" style="margin-top:12px">
+            <button class="btn primary" id="co_submit">Create Order</button>
+            <button class="btn" onclick="navigate('orders')">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hd">
+          <h3>Barcode Label</h3>
+          <span class="pill">Print</span>
+        </div>
+        <div class="bd">
+          <div id="printArea" class="muted small">Create an order to generate a printable label.</div>
+        </div>
+      </div>
+    `;
+
+    $("co_submit").onclick = () => {
+      const uid = ($("co_uid").value || "").trim();
+      const type = $("co_type").value;
+      const note = ($("co_note").value || "").trim();
+      if(!uid){ toast("Patient UID is required."); return; }
+
+      const nextNum = String(orders.length + 131).padStart(6, "0");
+      const orderId = `NDCS-${nextNum}`;
+      const o = mkOrder(orderId, uid, type, state.user.name, STATUS.ORDER_CREATED, false);
+      if(note) o.notes.push({ by: state.user.name, at: new Date().toISOString(), text: note });
+
+      orders = [o, ...orders];
+      renderCreateOrder();
+      renderPrintLabel(o);
+      toast(`Order created: ${orderId}`);
+    };
+  }
+
+  function renderPrintLabel(order){
+    $("printArea").innerHTML = `
+      <div class="card" style="border:1px dashed rgba(15,23,42,.18); box-shadow:none;">
+        <div class="bd">
+          <div class="muted small">Label Preview</div>
+          <div style="font-weight:900; font-size:18px; margin-top:6px" class="mono">${order.orderId}</div>
+          <div class="muted small" style="margin-top:4px">Patient UID: <span class="mono">${order.patientUID}</span></div>
+          <div class="muted small">Barcode: <span class="mono">${order.barcode}</span></div>
+          <div class="divider"></div>
+          <div class="inline">
+            <button class="btn primary" onclick="printLabel('${order.orderId}')">Print</button>
+            <button class="btn" onclick="openOrder('${order.orderId}')">Open Order</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function printLabel(orderId){
+    const o = orders.find(x => x.orderId === orderId);
+    if(!o) return;
+    setStatus(o.orderId, STATUS.BARCODE_PRINTED, state.user.name, "Barcode printed");
+    window.print();
+  }
+
+  /********************
+   * Order details
+   ********************/
+  function openOrder(orderId){
+    state.selectedOrderId = orderId;
+    $("pageTitle").textContent = "Order Details";
+    $("pageSubtitle").textContent = "Order information and history";
+    hideAllPages();
+    $("pageOrderDetails").classList.remove("hidden");
+    [...$("menu").querySelectorAll("button")].forEach(b => b.classList.remove("active"));
+    renderOrderDetails();
+  }
+
+  function renderOrderDetails(){
+    const host = $("pageOrderDetails");
+    const o = orders.find(x => x.orderId === state.selectedOrderId);
+    if(!o){ host.innerHTML = `<div class="card"><div class="bd">Order not found.</div></div>`; return; }
+
+    $("toolbar").innerHTML = `
+      <button class="btn" onclick="navigate('orders')">Back</button>
+      ${CAN.scan(state.user.role) ? `<button class="btn" onclick="navigate('scan')">Scan</button>` : ``}
+      <button class="btn" onclick="navigate('dashboard')">Dashboard</button>
+    `;
+
+    host.innerHTML = `
+      <div class="card">
+        <div class="hd">
+          <h3>Order Information</h3>
+          <div class="right">
+            <span class="pill mono">${o.orderId}</span>
+            ${statusTag(o.currentStatus)}
+          </div>
+        </div>
+        <div class="bd">
+          <div class="row">
+            <div>
+              <div class="muted small">Patient UID</div>
+              <div class="mono" style="font-weight:800">${o.patientUID}</div>
+            </div>
+            <div>
+              <div class="muted small">Order Type</div>
+              <div style="font-weight:800">${o.orderType}</div>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:10px">
+            <div>
+              <div class="muted small">Barcode</div>
+              <div class="mono" style="font-weight:800">${o.barcode}</div>
+            </div>
+            <div>
+              <div class="muted small">Assigned</div>
+              <div style="font-weight:800">${o.assignedTo}</div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="muted small">Created by</div>
+          <div class="small"><b>${o.createdBy}</b> · ${fmt(o.createdAt)}</div>
+          <div class="muted small" style="margin-top:8px">Last updated</div>
+          <div class="small">${fmt(o.updatedAt)}</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hd">
+          <h3>Actions</h3>
+          <span class="pill">${state.user.role}</span>
+        </div>
+        <div class="bd">
+          ${renderActionsForRole(o)}
+          <div class="divider"></div>
+          <div class="muted small">Notes</div>
+          ${renderNotes(o)}
+        </div>
+      </div>
+
+      <div class="card" style="grid-column: 1 / -1">
+        <div class="hd">
+          <h3>Status History</h3>
+          <span class="pill">${o.history.length}</span>
+        </div>
+        <div class="bd">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Updated By</th>
+                <th>Timestamp</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${o.history.slice().reverse().map(h => `
+                <tr>
+                  <td>${statusLabel(h.status)}</td>
+                  <td>${h.by}</td>
+                  <td>${fmt(h.at)}</td>
+                  <td class="muted">${escapeHTML(h.note || "")}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderActionsForRole(o){
+    const role = state.user.role;
+
+    if(role === ROLES.NURSE){
+      return `
+        <div class="inline">
+          <button class="btn primary" onclick="printLabel('${o.orderId}')">Print Barcode</button>
+        </div>
+      `;
+    }
+
+    if([ROLES.TECH, ROLES.LAB].includes(role)){
+      return `
+        <div class="inline">
+          <button class="btn primary" onclick="setStatus('${o.orderId}','${STATUS.IN_PROCESS}','${state.user.name}','Set to In Process')">Mark In Process</button>
+        </div>
+      `;
+    }
+
+    if(role === ROLES.DISPATCH){
+      return `
+        <div class="inline">
+          <button class="btn" onclick="setStatus('${o.orderId}','${STATUS.DISPATCHED_TO_EXTERNAL_LAB}','${state.user.name}','Dispatched to external lab')">Dispatch External</button>
+          <button class="btn" onclick="setStatus('${o.orderId}','${STATUS.RETURNED_TO_CENTRE}','${state.user.name}','Returned to centre')">Mark Returned</button>
+          <button class="btn primary" onclick="setStatus('${o.orderId}','${STATUS.COMPLETED_SENT_TO_CLINIC}','${state.user.name}','Completed and sent to clinic')">Completed, Sent to Clinic</button>
+        </div>
+      `;
+    }
+
+    if(role === ROLES.COORD){
+      return `
+        <div class="row">
+          <div>
+            <label class="small muted">Level</label>
+            <select id="lvl" style="width:100%">
+              <option value="L11">L11</option>
+              <option value="L12" selected>L12</option>
+              <option value="L13">L13</option>
+              <option value="L14">L14</option>
+            </select>
+          </div>
+          <div>
+            <label class="small muted">Room / Location</label>
+            <input id="room" class="input" style="width:100%" placeholder="e.g. Room 14 / Shared Cupboard"/>
+          </div>
+        </div>
+        <div class="inline" style="margin-top:10px">
+          <button class="btn primary" onclick="assignFinalLocation('${o.orderId}')">Save Final Location</button>
+        </div>
+      `;
+    }
+
+    if(role === ROLES.ADMIN){
+      return `
+        <div class="row">
+          <div>
+            <label class="small muted">Set Status</label>
+            <select id="adminStatus" style="width:100%">
+              ${Object.values(STATUS).map(s => `<option value="${s}">${statusLabel(s)}</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <label class="small muted">Reason</label>
+            <input id="adminReason" class="input" style="width:100%" placeholder="Required"/>
+          </div>
+        </div>
+        <div class="inline" style="margin-top:10px">
+          <button class="btn primary" onclick="adminOverride('${o.orderId}')">Apply</button>
+        </div>
+      `;
+    }
+
+    if(role === ROLES.HA){
+      return `<div class="muted small">Use Scan to update pickup/delivery events.</div>`;
+    }
+
+    if(role === ROLES.SUP){
+      return `<div class="muted small">Supervisor has access to monitoring screens.</div>`;
+    }
+
+    return `<div class="muted small">No actions available.</div>`;
+  }
+
+  function renderNotes(o){
+    const canAdd = [ROLES.LAB, ROLES.TECH, ROLES.DISPATCH, ROLES.ADMIN].includes(state.user.role);
+    const list = o.notes.map(n => `
+      <div style="padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--soft); margin-top:10px">
+        <div class="small"><b>${n.by}</b> <span class="muted">· ${fmt(n.at)}</span></div>
+        <div class="small" style="margin-top:6px">${escapeHTML(n.text)}</div>
+      </div>
+    `).join("");
+
+    const add = canAdd ? `
+      <div class="divider"></div>
+      <div class="muted small">Add Note</div>
+      <div class="inline" style="margin-top:8px">
+        <input id="noteText" class="input" style="flex:1; min-width:240px" placeholder="Enter note" />
+        <button class="btn" onclick="addNote('${o.orderId}')">Add</button>
+      </div>
+    ` : "";
+
+    return (list || `<div class="muted small" style="margin-top:8px">No notes.</div>`) + add;
+  }
+
+  function addNote(orderId){
+    const o = orders.find(x => x.orderId === orderId);
+    if(!o) return;
+    const t = ($("noteText").value || "").trim();
+    if(!t){ toast("Note is empty."); return; }
+    o.notes.push({ by: state.user.name, at: new Date().toISOString(), text: t });
+    o.updatedAt = new Date().toISOString();
+    renderOrderDetails();
+    toast("Note added.");
+  }
+
+  function assignFinalLocation(orderId){
+    const o = orders.find(x => x.orderId === orderId);
+    if(!o) return;
+    const lvl = $("lvl").value;
+    const room = ($("room").value || "").trim();
+    if(!room){ toast("Room/location required."); return; }
+    o.finalLocation = `${lvl} ${room}`;
+    setStatus(orderId, STATUS.FINAL_LOCATION_ASSIGNED, state.user.name, `Final location: ${o.finalLocation}`);
+    toast("Final location saved.");
+  }
+
+  function adminOverride(orderId){
+    const o = orders.find(x => x.orderId === orderId);
+    if(!o) return;
+    const s = $("adminStatus").value;
+    const reason = ($("adminReason").value || "").trim();
+    if(!reason){ toast("Reason required."); return; }
+    setStatus(orderId, s, state.user.name, `Override: ${reason}`);
+    toast("Updated.");
+  }
+
+  function setStatus(orderId, newStatus, by, note){
+    const o = orders.find(x => x.orderId === orderId);
+    if(!o) return;
+    const now = new Date().toISOString();
+    o.currentStatus = newStatus;
+    o.updatedAt = now;
+    o.history.push({ status:newStatus, by, at: now, note: note || "" });
+
+    if(state.selectedOrderId === orderId && !$("pageOrderDetails").classList.contains("hidden")) renderOrderDetails();
+    if(!$("pageOrders").classList.contains("hidden")) renderOrders();
+    if(!$("pageDashboard").classList.contains("hidden")) renderDashboard();
+  }
+
+  /********************
+   * Scan (split by role)
+   ********************/
+  function resolveOrder(code){
+    const c = code.toUpperCase();
+    return orders.find(o => o.barcode.toUpperCase() === c || o.orderId.toUpperCase() === c) || null;
+  }
+
+  function renderScanRole(which){
+    $("toolbar").innerHTML = `
+      <button class="btn" onclick="navigate('orders')">Orders</button>
+      <button class="btn" onclick="navigate('dashboard')">Dashboard</button>
+    `;
+
+    if(which === "HA"){
+      $("pageScanHA").innerHTML = scanPageHTML("Health Attendant", HA_SCAN_ACTIONS, true);
+      bindScanHandlers();
+      return;
+    }
+    if(which === "TECH"){
+      $("pageScanTech").innerHTML = scanPageHTML("Dental Technician", TECH_SCAN_ACTIONS, false);
+      bindScanHandlers();
+      return;
+    }
+    if(which === "DISPATCH"){
+      $("pageScanDispatch").innerHTML = scanPageHTML("Dispatch Staff", DISPATCH_SCAN_ACTIONS, true);
+      bindScanHandlers();
+      return;
+    }
+  }
+
+  function scanPageHTML(roleTitle, actions, bulkEnabled){
+    const actionsHTML = actions.map(a => `
+      <button class="scan-action" data-status="${a.status}">
+        <div class="t">${a.title}</div>
+        <div class="s">${a.hint}</div>
+      </button>
+    `).join("");
+
+    return `
+      <div class="card">
+        <div class="hd">
+          <h3>Scan</h3>
+          <span class="pill">${roleTitle}</span>
+        </div>
+        <div class="bd">
+          <div class="muted small">Scan Action</div>
+          <div class="scan-grid" style="margin-top:8px">
+            ${actionsHTML}
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="muted small">Barcode / Order ID</div>
+          <input id="scanCode" class="input mono" style="width:100%; margin-top:6px" placeholder="e.g. BC-NDCS-000128 or NDCS-000128"/>
+
+          <div class="inline" style="margin-top:10px">
+            <button class="btn primary" id="btnSubmitScan">Submit</button>
+            <button class="btn" id="btnFillSample">Sample</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="muted small">Result</div>
+          <div id="scanResult" class="small muted" style="margin-top:6px"> </div>
+        </div>
+      </div>
+
+      <div class="card ${bulkEnabled ? "" : "hidden"}">
+        <div class="hd">
+          <h3>Bulk Scan</h3>
+          <span class="pill">Batch</span>
+        </div>
+        <div class="bd">
+          <div class="muted small">Barcodes (one per line)</div>
+          <textarea id="bulkCodes" class="input mono" style="width:100%; height:140px; margin-top:6px"></textarea>
+          <div class="inline" style="margin-top:10px">
+            <button class="btn" id="btnBulkApply">Apply</button>
+            <button class="btn" id="btnBulkSample">Sample</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function bindScanHandlers(){
+    const actionButtons = [...document.querySelectorAll(".scan-action")];
+    let selectedStatus = actionButtons[0]?.dataset.status || null;
+
+    const setSelectedUI = () => {
+      actionButtons.forEach(b => {
+        const on = b.dataset.status === selectedStatus;
+        b.style.borderColor = on ? "rgba(14,165,233,.40)" : "var(--line)";
+        b.style.background = on ? "rgba(14,165,233,.06)" : "#fff";
+      });
+    };
+    setSelectedUI();
+
+    actionButtons.forEach(b => {
+      b.addEventListener("click", () => {
+        selectedStatus = b.dataset.status;
+        setSelectedUI();
+      });
+    });
+
+    $("btnFillSample").onclick = () => {
+      $("scanCode").value = orders[0]?.barcode || "BC-NDCS-000128";
+    };
+
+    $("btnSubmitScan").onclick = () => {
+      const code = ($("scanCode").value || "").trim();
+      if(!selectedStatus){ toast("Select a scan action."); return; }
+      if(!code){ toast("Enter barcode or order ID."); return; }
+
+      const o = resolveOrder(code);
+      if(!o){ toast("Order not found."); return; }
+
+      setStatus(o.orderId, selectedStatus, state.user.name, "Scan event");
+      $("scanResult").innerHTML = `Updated <b class="mono">${o.orderId}</b> to <b>${statusLabel(selectedStatus)}</b> · ${fmt(new Date().toISOString())}`;
+      toast("Updated.");
+    };
+
+    const bulkApply = document.getElementById("btnBulkApply");
+    const bulkSample = document.getElementById("btnBulkSample");
+
+    if(bulkApply && bulkSample){
+      bulkSample.onclick = () => {
+        document.getElementById("bulkCodes").value = orders.slice(0,3).map(o => o.barcode).join("\n");
+      };
+
+      bulkApply.onclick = () => {
+        const txt = (document.getElementById("bulkCodes").value || "").trim();
+        if(!txt){ toast("No barcodes provided."); return; }
+        if(!selectedStatus){ toast("Select a scan action."); return; }
+
+        const lines = txt.split("\n").map(x => x.trim()).filter(Boolean);
+        let ok = 0, bad = 0;
+
+        lines.forEach(code => {
+          const o = resolveOrder(code);
+          if(!o){ bad++; return; }
+          setStatus(o.orderId, selectedStatus, state.user.name, "Bulk scan event");
+          ok++;
+        });
+
+        document.getElementById("scanResult").textContent = `Bulk applied: ${ok} updated, ${bad} not found.`;
+        toast(`Bulk: ${ok} updated.`);
+      };
+    }
+  }
+
+  /********************
+   * Dispatch
+   ********************/
+  function renderDispatch(){
+    const host = $("pageDispatch");
+
+    $("toolbar").innerHTML = `
+      <button class="btn" onclick="navigate('scan')">Scan</button>
+      <button class="btn" onclick="navigate('orders')">Orders</button>
+    `;
+
+    const extCandidates = orders.filter(o => o.externalRoute || [STATUS.IN_PROCESS, STATUS.RECEIVED_AT_LAB_1].includes(o.currentStatus));
+    const returns = orders.filter(o => o.currentStatus === STATUS.DISPATCHED_TO_EXTERNAL_LAB);
+    const prep = orders.filter(o => [STATUS.IN_PROCESS, STATUS.RETURNED_TO_CENTRE].includes(o.currentStatus));
+
+    host.innerHTML = `
+      <div class="card">
+        <div class="hd">
+          <h3>External Dispatch</h3>
+          <span class="pill">${extCandidates.length}</span>
+        </div>
+        <div class="bd">
+          ${bulkTable(extCandidates, "Dispatch External", STATUS.DISPATCHED_TO_EXTERNAL_LAB, "Dispatched to external lab")}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hd">
+          <h3>External Return</h3>
+          <span class="pill">${returns.length}</span>
+        </div>
+        <div class="bd">
+          ${bulkTable(returns, "Mark Returned", STATUS.RETURNED_TO_CENTRE, "Returned to centre")}
+        </div>
+      </div>
+
+      <div class="card" style="grid-column:1/-1">
+        <div class="hd">
+          <h3>Clinical Delivery Preparation</h3>
+          <span class="pill">${prep.length}</span>
+        </div>
+        <div class="bd">
+          ${bulkTable(prep, "Completed, Sent to Clinic", STATUS.COMPLETED_SENT_TO_CLINIC, "Completed and sent to clinic")}
+        </div>
+      </div>
+    `;
+  }
+
+  function bulkTable(list, actionLabel, nextStatus, note){
+    const id = `sel_${Math.random().toString(16).slice(2)}`;
+    const btnId = `btn_${id}`;
+    setTimeout(() => {
+      const btn = document.getElementById(btnId);
+      if(btn){
+        btn.onclick = () => {
+          const checks = [...document.querySelectorAll(`input[data-sel="${id}"]:checked`)];
+          if(checks.length === 0){ toast("Select at least 1 order."); return; }
+          checks.forEach(ch => setStatus(ch.value, nextStatus, state.user.name, note));
+          toast(`${checks.length} updated.`);
+          renderDispatch();
+        };
+      }
+    }, 0);
+
+    return `
+      <div class="inline" style="margin-bottom:10px">
+        <button class="btn primary" id="${btnId}">${actionLabel}</button>
+        <span class="muted small">Set status: <b>${statusLabel(nextStatus)}</b></span>
+      </div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Order ID</th>
+            <th>Patient UID</th>
+            <th>Status</th>
+            <th>External</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          ${list.map(o => `
+            <tr>
+              <td><input type="checkbox" data-sel="${id}" value="${o.orderId}"></td>
+              <td class="mono">${o.orderId}</td>
+              <td class="mono">${o.patientUID}</td>
+              <td>${statusTag(o.currentStatus)}</td>
+              <td>${o.externalRoute ? "Yes" : "No"}</td>
+              <td><button class="btn" onclick="openOrder('${o.orderId}')">View</button></td>
+            </tr>
+          `).join("") || `<tr><td colspan="6" class="muted">No items.</td></tr>`}
+        </tbody>
+      </table>
+    `;
+  }
+
+  /********************
+   * Coordinator
+   ********************/
+  function renderCoordinator(){
+    const host = $("pageCoordinator");
+
+    $("toolbar").innerHTML = `
+      <button class="btn" onclick="navigate('orders')">Orders</button>
+      <button class="btn" onclick="navigate('dashboard')">Dashboard</button>
+    `;
+
+    const delivered = orders.filter(o => o.currentStatus === STATUS.DELIVERED_TO_CLINIC_COORDINATOR);
+
+    host.innerHTML = `
+      <div class="card" style="grid-column:1/-1">
+        <div class="hd">
+          <h3>Delivered Items</h3>
+          <span class="pill">${delivered.length}</span>
+        </div>
+        <div class="bd">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Patient UID</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${delivered.map(o => `
+                <tr>
+                  <td class="mono">${o.orderId}</td>
+                  <td class="mono">${o.patientUID}</td>
+                  <td>${statusTag(o.currentStatus)}</td>
+                  <td><button class="btn primary" onclick="openOrder('${o.orderId}')">Assign Location</button></td>
+                </tr>
+              `).join("") || `<tr><td colspan="4" class="muted">No delivered items.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  /********************
+   * Supervisor
+   ********************/
+  function renderSupervisor(){
+    const host = $("pageSupervisor");
+
+    $("toolbar").innerHTML = `
+      <button class="btn" onclick="navigate('orders')">Orders</button>
+      <button class="btn" onclick="navigate('dashboard')">Dashboard</button>
+    `;
+
+    const counts = countByStatus();
+    const rows = Object.values(STATUS).map(s => `
+      <tr>
+        <td>${statusLabel(s)}</td>
+        <td><b>${counts[s] || 0}</b></td>
+      </tr>
+    `).join("");
+
+    host.innerHTML = `
+      <div class="card">
+        <div class="hd">
+          <h3>Status Distribution</h3>
+          <span class="pill">${orders.length}</span>
+        </div>
+        <div class="bd">
+          <table class="table">
+            <thead><tr><th>Status</th><th>Count</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hd">
+          <h3>Turnaround Monitoring</h3>
+          <span class="pill"> </span>
+        </div>
+        <div class="bd">
+          <div class="muted small">Filters and SLA thresholds can be configured by administrator.</div>
+        </div>
+      </div>
+    `;
+  }
+
+  /********************
+   * Admin
+   ********************/
+  function renderAdmin(){
+    const host = $("pageAdmin");
+
+    $("toolbar").innerHTML = `
+      <button class="btn" onclick="navigate('orders')">Orders</button>
+      <button class="btn" onclick="navigate('dashboard')">Dashboard</button>
+    `;
+
+    const userRows = users.map(u => `
+      <tr>
+        <td>${u.name}</td>
+        <td>${u.role}</td>
+        <td class="muted">Active</td>
+      </tr>
+    `).join("");
+
+    const audit = orders.flatMap(o => o.history.map(h => ({ orderId:o.orderId, ...h })))
+      .sort((a,b)=> new Date(b.at) - new Date(a.at))
+      .slice(0, 24);
+
+    const auditRows = audit.map(a => `
+      <tr>
+        <td class="mono">${a.orderId}</td>
+        <td>${statusLabel(a.status)}</td>
+        <td>${a.by}</td>
+        <td>${fmt(a.at)}</td>
+        <td class="muted">${escapeHTML(a.note || "")}</td>
+      </tr>
+    `).join("");
+
+    host.innerHTML = `
+      <div class="card">
+        <div class="hd">
+          <h3>Users</h3>
+          <span class="pill">${users.length}</span>
+        </div>
+        <div class="bd">
+          <table class="table">
+            <thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead>
+            <tbody>${userRows}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hd">
+          <h3>Audit Log</h3>
+          <span class="pill">Latest</span>
+        </div>
+        <div class="bd">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Status</th>
+                <th>User</th>
+                <th>Time</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody>${auditRows || `<tr><td colspan="5" class="muted">No entries.</td></tr>`}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  /********************
+   * Boot
+   ********************/
+  renderRolePick();
+</script>
+</body>
+</html>
